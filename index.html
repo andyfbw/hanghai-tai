@@ -5,6 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>我的航海台 · 大学学习工作台</title>
+<!-- PWA 元标签：iPhone 添加到主屏幕后全屏、无浏览器栏、标题为"我的航海台" -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="我的航海台">
+<meta name="theme-color" content="#5b9bd5">
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22%E6%88%91%E7%9A%84%E8%88%AA%E6%B5%B7%E5%8F%B0%22%2C%22short_name%22:%22%E8%88%AA%E6%B5%B7%E5%8F%B0%22%2C%22display%22:%22standalone%22%2C%22background_color%22:%22%23f4f6f9%22%2C%22theme_color%22:%22%235b9bd5%22%2C%22start_url%22:%22.%22}">
 <style>
   :root{
     --bg:#f4f6f9; --surface:#ffffff; --text:#1f2937; --sub:#6b7280; --muted:#9ca3af;
@@ -2911,18 +2918,19 @@ function syncFromFile(file){
 function exportJSON(){
   const data=JSON.stringify(S,null,2);
   const fname="我的航海台-备份-"+fmt(TODAY)+".json";
-  try{
-    const file=new File([data],fname,{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:"我的航海台备份"}).then(()=>toast("已分享备份文件")).catch(()=>{});
-      return;
-    }
-  }catch(e){}
   const blob=new Blob([data],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download=fname;a.click();
-  setTimeout(()=>{try{URL.revokeObjectURL(a.href);}catch(e){}},4000);
-  toast("已导出备份（若未自动保存，点右上分享→存储到文件）");
+  // iOS 上 a.download 不可靠，用系统分享存文件；其余（桌面/Android）走锚点下载
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(isIOS&&navigator.canShare&&navigator.canShare({files:[new File([blob],fname,{type:"application/json"})]})){
+    const file=new File([blob],fname,{type:"application/json"});
+    navigator.share({files:[file],title:"我的航海台备份"}).then(()=>toast("已分享备份文件")).catch(()=>{});
+    return;
+  }
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=fname;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{try{URL.revokeObjectURL(url);a.remove();}catch(e){}},1500);
+  toast("已导出备份文件");
 }
 function mergeState(base,imp){
   if(!imp||typeof imp!=="object")return base;
