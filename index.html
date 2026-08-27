@@ -1058,6 +1058,8 @@ function migrate(){
   if(!S.targetSchool)S.targetSchool=null;
   if(!S.events)S.events=[];
   if(!S.schedule)S.schedule=[];
+  // 清洗：早期 bug 可能把课程 id 存成 "undefined" 或缺失，导致新增时覆盖旧条目
+  S.schedule.forEach(x=>{if(!x.id||x.id==="undefined")x.id=uid();});
   if(!S.breaks)S.breaks=[];
 }
 
@@ -1314,7 +1316,7 @@ function renderScheduleUnplaced(list){
 function openScheduleForm(itemOrId){
   let item=null;
   if(typeof itemOrId==='string'){item=S.schedule.find(x=>x.id===itemOrId);}
-  else if(itemOrId&&typeof itemOrId==='object'){item=itemOrId;}
+  else if(itemOrId&&typeof itemOrId==='object'){item=itemOrId;if(!item.id)item.id=uid();}
   if(!item)item={id:uid(),code:"",name:"",day:1,start:1,end:1,room:"",weeks:DEFAULT_WEEKS,note:"",sample:false};
   const isNew=!S.schedule.find(x=>x.id===item.id);
   const opts='<option value="">自定义课程</option>'+COURSES.map(c=>'<option value="'+c.c+'" '+(item.code===c.c?'selected':'')+'>'+esc(c.n)+'（'+c.cr+'学分 · '+CATMAP[c.cat]+'）</option>').join('');
@@ -1355,7 +1357,7 @@ function saveSchedule(id){
   if(end<0)end=0;if(end>13)end=13;
   let item=S.schedule.find(x=>x.id===id);
   const isNew=!item;
-  if(!item)item={id:id,sample:false};
+  if(!item)item={id:(id&&id!=="undefined")?id:uid(),sample:false};
   item.code=code;item.name=name;item.day=day;item.start=start;item.end=end;item.room=room;item.weeks=weeks;item.note=note;
   if(isNew)S.schedule.push(item);
   save();closeModal();renderSchedule();toast('已保存');
