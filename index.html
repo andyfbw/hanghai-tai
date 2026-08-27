@@ -24,7 +24,6 @@
     --math:#2fa8a0; --math-soft:#e6f6f4;
     --usual:#ef8a5c; --usual-soft:#fdeee6;
     --target:#d98094; --target-soft:#fbeff2;
-    --news:#4a90a4; --news-soft:#eaf3f5;
     --cal:#7e8fc4; --cal-soft:#eef0f8;
     --school:#c98a5b; --school-soft:#fbf2e8;
     --red:#e07070; --amber:#f0b84d;
@@ -135,16 +134,6 @@
   .target-theme h2 svg{color:var(--target)}
   .cal-theme h2 svg{color:var(--cal)}
   .school-theme h2 svg{color:var(--school)}
-  .news-theme h2 svg{color:var(--news)}
-  .news-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;transition:.15s}
-  .news-card:hover{border-color:#d4dbe4;box-shadow:0 4px 14px rgba(0,0,0,.05)}
-  .news-card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
-  .news-card .ttl{font-weight:700;font-size:15px;flex:1;word-break:break-word;color:var(--text)}
-  .news-card .src{font-size:12px;color:var(--sub);white-space:nowrap}
-  .news-card .sum{font-size:13.5px;color:#374151;line-height:1.7;margin-top:6px}
-  .news-card .meta{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .news-card a{font-size:12.5px;color:var(--news);text-decoration:none;font-weight:600}
-  .news-card a:hover{text-decoration:underline}
   .riskbar{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--green) 0%,var(--amber) 50%,var(--red) 100%);position:relative;margin:8px 0}
   .riskbar .pin{position:absolute;top:-4px;width:14px;height:18px;background:#fff;border:2px solid var(--target);border-radius:4px;transform:translateX(-50%)}
   .linetable{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
@@ -366,9 +355,38 @@
   .review-banner{background:linear-gradient(135deg,#fff7e6,#fdeef0);border:1px solid #f5d9c0;border-radius:14px;padding:14px 16px;margin-bottom:14px}
   .review-banner h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:6px}
   .review-banner .rl{font-size:13px;color:#374151;line-height:1.9}
-  .newsync{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);background:var(--surface);border:1px solid var(--border);padding:5px 10px;border-radius:20px}
-  .newsync .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
-  .newsync .dot.ok{background:var(--green)} .newsync .dot.err{background:var(--red)}
+  /* 课表周视图 */
+  .schedule-wrap{overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.03);padding:2px}
+  .schedule-grid{min-width:760px;display:grid;grid-template-columns:76px repeat(7,1fr);grid-auto-rows:56px;gap:2px;background:#f2f3f5;border-radius:12px;overflow:hidden}
+  .schedule-head{background:#fafafa;font-weight:700;color:#6b7280;text-align:center;display:flex;align-items:center;justify-content:center;font-size:12.5px;padding:8px 2px}
+  .schedule-head.time{background:#f4f6f9;color:#9ca3af}
+  .schedule-slot{background:#fff;color:#9ca3af;font-size:10.5px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+  .schedule-slot b{color:#374151;font-size:12px}
+  .schedule-cell{background:#fff;position:relative;min-height:56px;transition:.12s}
+  .schedule-cell:hover{background:#f9fafb}
+  .schedule-cell.add{cursor:pointer}
+  .schedule-cell.add::after{content:"+";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d1d5db;font-size:18px;opacity:0;transition:.12s}
+  .schedule-cell.add:hover::after{opacity:1}
+  .schedule-item{padding:5px 6px;font-size:11px;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer;overflow:hidden;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.04);transition:.12s;margin:2px;z-index:3}
+  .schedule-item:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.1);z-index:5}
+  .schedule-item .si-name{font-weight:700;color:#fff;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .schedule-item .si-meta{color:rgba(255,255,255,.92);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .schedule-item .si-del{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transition:.12s;font-size:12px;line-height:1}
+  .schedule-item:hover .si-del{opacity:1}
+  .schedule-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--sub)}
+  .schedule-legend span{display:flex;align-items:center;gap:5px}
+  .schedule-legend i{width:10px;height:10px;border-radius:3px}
+  .schedule-unplaced{background:var(--accent-soft);border:1px dashed #c8ddf0;border-radius:12px;padding:12px 14px;margin-top:12px}
+  .schedule-unplaced h4{margin:0 0 8px;font-size:13px;color:var(--accent-dark)}
+  .si-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#fff;border-radius:9px;margin-bottom:6px;border:1px solid #e2eaf3}
+  .si-row b{font-size:13px}
+  .si-row .sub{font-size:11px;color:var(--sub)}
+  @media (max-width:768px){
+    .schedule-grid{grid-template-columns:58px repeat(7,1fr);grid-auto-rows:52px;min-width:640px}
+    .schedule-head{font-size:11px}
+    .schedule-item{padding:3px 4px;font-size:10px}
+    .schedule-item .si-meta{font-size:9px}
+  }
 </style>
 </head>
 <body>
@@ -393,7 +411,6 @@
     <div class="tab" data-p="p4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg>笔记复盘</div>
     <div class="tab" data-p="p6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l3 3v13H6V4z"/><path d="M9 9h6M9 13h6M9 17h3"/><path d="M14 4v3h3"/></svg>平时成绩</div>
     <div class="tab" data-p="p7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V6z"/><path d="M9 12l2 2 4-4"/></svg>目标院校</div>
-    <div class="tab" data-p="p8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 15h6"/></svg>行业资讯</div>
     <div class="tab" data-p="p9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>日历</div>
   </nav>
   <div class="side-foot">v1.8 · 院校库·分数线·本地保存</div>
@@ -430,6 +447,16 @@
 <main>
   <!-- 模块1 课程地图 -->
   <section class="panel active" id="p1">
+    <div class="card course-theme">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>本学期课表</h2>
+      <div class="hint">基于 2026-2027-1 课程表初始化。点击空白格子添加课程，点击已有课程块编辑；课程块上的「1-2节」表示所占节次，结束节次可大于开始节次以表示连堂。</div>
+      <div class="schedule-wrap" id="scheduleBox"></div>
+      <div id="scheduleUnplaced"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="schAdd">＋ 添加课程条目</button>
+        <button class="btn" id="schFill">从培养计划填充</button>
+      </div>
+    </div>
     <div class="card course-theme">
       <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 16V9M12 16V6M16 16v-5M20 16v-3"/></svg>学业进度总览</h2>
       <div class="stats">
@@ -708,51 +735,17 @@
     </div>
   </section>
 
-  <!-- 模块8 行业资讯 -->
-  <section class="panel" id="p8">
-    <div class="card news-theme">
-      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 15h6"/></svg>航海技术 · 行业资讯</h2>
-      <div class="hint">聚焦智能港口、绿色航运、航运数字化等政策与企业动态。每日简报会自动同步到航海台（部署在线时自动拉取，本地可点「同步简报」导入文件）。</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
-        <button class="btn" id="btnSync" style="padding:6px 12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>同步简报</button>
-        <input type="file" id="syncFile" class="hidden-file" accept="application/json">
-        <span class="newsync"><span class="dot"></span><span id="newsyncTxt">未同步</span></span>
-      </div>
-      <div class="seg" id="nsSeg">
-        <div class="chip active" data-f="all">全部</div>
-        <div class="chip" data-f="智能港口">智能港口</div>
-        <div class="chip" data-f="绿色航运">绿色航运</div>
-        <div class="chip" data-f="政策法规">政策法规</div>
-        <div class="chip" data-f="企业动态">企业动态</div>
-      </div>
-      <div id="newsList"></div>
-    </div>
-    <div class="card news-theme">
-      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>添加资讯</h2>
-      <div class="row">
-        <div style="flex:1"><label class="f">标题</label><input id="nsTitle" placeholder="例如：青岛港发布行业首个港口大模型"></div>
-        <div style="flex:0 0 130px"><label class="f">日期</label><input id="nsDate" type="date"></div>
-      </div>
-      <div class="row">
-        <div style="flex:0 0 130px"><label class="f">分类</label><select id="nsCat"><option value="智能港口">智能港口</option><option value="绿色航运">绿色航运</option><option value="政策法规">政策法规</option><option value="企业动态">企业动态</option></select></div>
-        <div style="flex:1"><label class="f">来源</label><input id="nsSource" placeholder="例如：中国工业新闻网"></div>
-        <div style="flex:1"><label class="f">原文链接（可选）</label><input id="nsUrl" placeholder="https://..."></div>
-      </div>
-      <div class="row"><div style="flex:1"><label class="f">摘要</label><textarea id="nsSum" placeholder="提炼核心要点..."></textarea></div></div>
-      <button class="btn primary" id="nsAdd" style="width:100%;justify-content:center">添加资讯</button>
-    </div>
-  </section>
-
   <!-- 模块9 关键日期日历 -->
   <section class="panel" id="p9">
     <div class="card cal-theme">
       <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>关键日期日历</h2>
-      <div class="hint">每月单独一页，可自由缩放；点击任意日期查看当天所有任务细则（待办 / 证书 / 目标 / 数学 / 作业 / 笔记 / 资讯）。覆盖 2026–2029 本科全程。</div>
+      <div class="hint">每月单独一页，可自由缩放；点击任意日期查看当天所有任务细则（待办 / 证书 / 目标 / 数学 / 作业 / 笔记）。覆盖 2026–2029 本科全程。</div>
       <div class="cal-toolbar">
         <button class="mini" onclick="calShift(-1)">‹ 上月</button>
         <button class="mini" onclick="calToday()">今天</button>
         <button class="mini" onclick="calShift(1)">下月 ›</button>
         <button class="mini primary" onclick="openEventForm()">＋ 新建日程</button>
+        <button class="mini" onclick="openBreaksManager()">🏖 管理假期</button>
         <button class="mini" onclick="syncHolidays()">↻ 更新节假日</button>
         <span class="cd" id="calLbl"></span>
         <span class="cal-holsrc" id="calHolSrc"></span>
@@ -774,7 +767,6 @@
   <div class="tab" data-p="p4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg>笔记</div>
   <div class="tab" data-p="p6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l3 3v13H6V4z"/><path d="M9 9h6M9 13h6M9 17h3"/><path d="M14 4v3h3"/></svg>平时</div>
   <div class="tab" data-p="p7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V6z"/><path d="M9 12l2 2 4-4"/></svg>院校</div>
-  <div class="tab" data-p="p8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 15h6"/></svg>资讯</div>
   <div class="tab" data-p="p9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>日历</div>
 </nav>
 
@@ -887,6 +879,14 @@ const COURSES=[
  {c:"PR5",n:"船艺训练",cr:0,t:5,cat:"实践",req:"必修"},
  {c:"PR6",n:"毕业实习或毕业论文",cr:0,t:8,cat:"实践",req:"必修"}
 ];
+const DAYS=["周一","周二","周三","周四","周五","周六","周日"];
+const SLOTS=[
+  {n:1,t:"08:00-08:45"},{n:2,t:"08:50-09:35"},{n:3,t:"09:55-10:40"},{n:4,t:"10:45-11:30"},{n:5,t:"11:35-12:20"},
+  {n:6,t:"14:00-14:45"},{n:7,t:"14:50-15:35"},{n:8,t:"15:40-16:25"},{n:9,t:"16:45-17:30"},{n:10,t:"17:35-18:20"},
+  {n:11,t:"19:00-19:45"},{n:12,t:"19:50-20:35"},{n:13,t:"20:40-21:25"}
+];
+const DEFAULT_WEEKS="6-17";
+const SCHEDULE_COLORS=["#5b9bd5","#e0709f","#56b56a","#2fa8a0","#ef8a5c","#8b5cf6","#0ea5a4","#d98094","#c98a5b","#7e8fc4"];
 const CATMAP={通识:"通识必修",学科:"学科基础",专必:"专业必修",智选:"专业选修·智能航海",驾选:"专业选修·驾引管理",个性:"个性课程",实践:"集中性实践",通选:"通识选修"};
 const BUCKET=[{k:"通识",req:47,label:"通识类"},{k:"学科",req:31,label:"学科基础"},{k:"专必",req:41,label:"专业必修"},{k:"智选",req:9,label:"专业选修·智能"},{k:"驾选",req:9,label:"专业选修·驾引"},{k:"个性",req:10,label:"个性课程"},{k:"实践",req:28,label:"集中实践"}];
 const TOTAL=175;
@@ -1045,7 +1045,7 @@ function defComps(c){
 function compFinal(st){if(!st||!st.comps)return null;let s=0,w=0;for(const cp of st.comps){if(cp.s==null||cp.s==="")return null;s+=(+cp.s)*cp.w;w+=cp.w;}return w?s/w:null;}
 
 /* ===== 状态 ===== */
-let S={v:2,target:{date:"2029-12-21",label:"全国硕士研究生统考"},course:{},todos:[],certs:[],notes:[],plans:[],math:{checkins:[],goals:[]},usual:[],targetSchool:null,news:[],events:[]};
+let S={v:2,target:{date:"2029-12-21",label:"全国硕士研究生统考"},course:{},todos:[],certs:[],notes:[],plans:[],math:{checkins:[],goals:[]},usual:[],targetSchool:null,events:[],schedule:[],breaks:[]};
 let planView=fmt(TODAY);
 function load(){try{const r=localStorage.getItem(PFX+"state");if(r){const o=JSON.parse(r);if(o&&o.course){S=Object.assign(S,o);}else seed();}}catch(e){seed();}migrate();}
 function save(){localStorage.setItem(PFX+"state",JSON.stringify(S));}
@@ -1056,8 +1056,9 @@ function migrate(){
   if(!S.math)S.math={checkins:[],goals:[]};
   if(!S.usual)S.usual=[];
   if(!S.targetSchool)S.targetSchool=null;
-  if(!S.news)S.news=[];
   if(!S.events)S.events=[];
+  if(!S.schedule)S.schedule=[];
+  if(!S.breaks)S.breaks=[];
 }
 
 function seed(){
@@ -1096,13 +1097,23 @@ function seed(){
     {id:uid(),date:fmt(ymdAdd(-4)),course:"线性代数",assign:"作业1 行列式",knowledge:"行列式计算",score:88,max:100,note:"",fixed:false,sample:true},
     {id:uid(),date:fmt(ymdAdd(-6)),course:"大学物理B",assign:"作业1 运动学",knowledge:"运动学公式应用",score:72,max:100,note:"匀变速公式代入出错",fixed:false,sample:true}
   ];
+  S.schedule=[
+    {id:uid(),code:"10153121061",name:"高等数学A上",day:1,start:1,end:2,room:"余区-航海楼-207",weeks:"6-17",note:"",sample:true},
+    {id:uid(),code:"10218121097",name:"形势与政策",day:1,start:3,end:4,room:"余区-航海楼-302",weeks:"14-17",note:"",sample:true},
+    {id:uid(),code:"10201121074",name:"大学英语1",day:1,start:6,end:8,room:"余区-航海楼-704",weeks:"6-16",note:"",sample:true},
+    {id:uid(),code:"10211124001",name:"思想道德与法治",day:2,start:3,end:5,room:"余区-航海楼-315",weeks:"6-17",note:"",sample:true},
+    {id:uid(),code:"10153121061",name:"高等数学A上",day:3,start:3,end:4,room:"余区-航海楼-207",weeks:"6-17",note:"",sample:true},
+    {id:uid(),code:"10121121085",name:"Python程序设计基础B",day:4,start:3,end:5,room:"余区-航海楼-417",weeks:"6-16",note:"",sample:true},
+    {id:uid(),code:"10144111005",name:"专业导论",day:4,start:1,end:2,room:"余区-航海楼-203",weeks:"10-17",note:"",sample:true},
+    {id:uid(),code:"10153121061",name:"高等数学A上",day:5,start:1,end:2,room:"余区-航海楼-207",weeks:"6-17",note:"",sample:true},
+    {id:uid(),code:"10271121005",name:"航海体育1",day:5,start:3,end:5,room:"余区不要教室",weeks:"6-16",note:"",sample:true},
+    {id:uid(),code:"10144124220",name:"船舶结构与设备C",day:3,start:6,end:8,room:"余区-航海楼-211",weeks:"6-15",note:"",sample:true},
+    {id:uid(),code:"10121221089",name:"计算机基础与Python程序设计综合实验B",day:0,start:0,end:0,room:"待定",weeks:"1-17",note:"上课时间暂未确定",sample:true},
+    {id:uid(),code:"10381321003",name:"军事技能训练",day:0,start:0,end:0,room:"待定",weeks:"",note:"上课时间暂未确定",sample:true}
+  ];
   S.targetSchool={id:uid(),school:"上海海事大学",major:"交通运输工程",cat:"工学",level:"211",region:"A",plan:"无",score:330,note:"陆基方向：交通运输规划与管理，关注智慧港口与物流课题组",sample:true};
-  S.news=[
-    {id:uid(),title:"洋浦港数智升级 锚定“十五五”新局",source:"今日头条 / 中远海运",date:"2026-08-17",cat:"智能港口",url:"https://www.toutiao.com/article/7674815755552080390",summary:"洋浦港被纳入全国口岸基础设施重点工程。中远海运洋浦港依托数据中台与“单一窗口”对接，实现通关全链条信息互联互通；自动驾驶集卡实现24小时连续作业，场桥自动对位成功率提升至95%，近期完成夜间低光照全流程运输测试。",sample:true},
-    {id:uid(),title:"湛江港数字石化码头系统全面投入运营",source:"湛江港集团 / 微博",date:"2026-08-14",cat:"智能港口",url:"https://weibo.com/2857758000/5332904007966605",summary:"历时五年分两期建设，湛江港石化码头系统全面投运。项目依托大数据、三维数字孪生、AI智能识别、北斗高精度定位等技术，实现单证处理效率提升约60%、泊位周转效率提高18%、全链条协同效率提升超80%。",sample:true},
-    {id:uid(),title:"青岛港全方位打造世界级航运枢纽",source:"中国工业新闻网",date:"2026-08-19",cat:"智能港口",url:"https://www.cinic.org.cn/hy/wl/1647878.html",summary:"青岛港建成全栈国产异构算力平台，发布行业首个港口大模型“星港大模型”；“全要素调度智能体”入选交通运输部典型案例；联合推出全国首款港口AI芯片“山港智芯·星屿SA5200”，破解港区海量视频传输瓶颈。",sample:true},
-    {id:uid(),title:"北部湾港首批自动化连续卸船机加紧安装",source:"网易新闻",date:"2026-08-19",cat:"智能港口",url:"https://www.163.com/news/article/L4N08A160001A1UG.html",summary:"北部湾港钦州港首批2台自动化埋刮板连续卸船机安装调试接近完成，单台额定效率1000吨/小时，将匹配平陆运河通航后大宗粮食散货装卸需求，推动散粮装卸全流程数智化闭环。",sample:true},
-    {id:uid(),title:"山东港口数智化转型：安全生产视觉大模型上线",source:"山东港口",date:"2026-08-19",cat:"企业动态",url:"",summary:"山东港口以数据治理为核心，统筹推进各港区系统整合升级。青岛港QQCT上线“危险品海事准单智审龙虾”智能体，烟台港矿石公司部署140余台高清摄像头及八大AI算法，实现皮带运行、人员入侵等场景24小时智能监测。",sample:true}
+  S.breaks=[
+    {id:uid(),name:"寒假",start:"2027-01-18",end:"2027-02-28",sample:true}
   ];
   save();
 }
@@ -1255,6 +1266,130 @@ function renderExamList(){
   box.innerHTML=rows.length?rows.join(""):'<div class="empty">还没有录入课程成绩</div>';
 }
 function clearExam(code){delete S.course[code];save();renderCourses();renderStats();renderMathCourses();renderMathStats();fillExamCourse();renderExamList();toast("已清除该课程成绩");}
+function scheduleColor(code){
+  if(!code)return SCHEDULE_COLORS[0];
+  let h=0;for(let i=0;i<code.length;i++)h=(h*31+code.charCodeAt(i))%SCHEDULE_COLORS.length;
+  return SCHEDULE_COLORS[h];
+}
+function renderSchedule(){
+  const box=document.getElementById("scheduleBox");if(!box)return;
+  // 规范化：防止导入或旧数据把 start/end/day 存成字符串导致 grid-row 拼接成 "11/22"
+  S.schedule.forEach(x=>{x.day=parseInt(x.day,10)||0;x.start=parseInt(x.start,10)||0;x.end=parseInt(x.end,10)||0;});
+  const placed=S.schedule.filter(x=>x.day>=1&&x.day<=7&&x.start>=1&&x.start<=13&&x.end>=x.start);
+  const unplaced=S.schedule.filter(x=>!(x.day>=1&&x.day<=7&&x.start>=1&&x.start<=13&&x.end>=x.start));
+  let html='<div class="schedule-grid">';
+  html+='<div class="schedule-head time" style="grid-column:1;grid-row:1">节次</div>';
+  for(let d=0;d<7;d++)html+='<div class="schedule-head" style="grid-column:'+(d+2)+';grid-row:1">'+DAYS[d]+'</div>';
+  SLOTS.forEach(s=>{
+    html+='<div class="schedule-slot" style="grid-column:1;grid-row:'+(s.n+1)+'"><b>'+s.n+'</b><span>'+s.t+'</span></div>';
+    for(let d=1;d<=7;d++)html+='<div class="schedule-cell add" data-day="'+d+'" data-slot="'+s.n+'" style="grid-column:'+(d+1)+';grid-row:'+(s.n+1)+'"></div>';
+  });
+  placed.forEach(it=>{
+    const col=scheduleColor(it.code||it.name);
+    const span=it.start===it.end?(it.start+'节'):(it.start+'-'+it.end+'节');
+    html+='<div class="schedule-item" onclick="openScheduleForm(\''+it.id+'\')" style="grid-column:'+(it.day+1)+';grid-row:'+(it.start+1)+' / '+(it.end+2)+';background:'+col+'" title="'+esc(it.name)+' '+span+' '+esc(it.room||'')+'">';
+    html+='<div class="si-name">'+esc(it.name)+'</div>';
+    html+='<div class="si-meta">'+span+(it.room?' · '+esc(it.room):'')+(it.weeks?' · '+esc(it.weeks):'')+'</div>';
+    html+='<span class="si-del" onclick="event.stopPropagation();delSchedule(\''+it.id+'\')">×</span>';
+    html+='</div>';
+  });
+  html+='</div>';
+  box.innerHTML=html;
+  box.querySelectorAll('.schedule-cell.add').forEach(cell=>{
+    cell.onclick=()=>{const d=+cell.dataset.day,s=+cell.dataset.slot;openScheduleForm({day:d,start:s,end:s});};
+  });
+  renderScheduleUnplaced(unplaced);
+}
+function renderScheduleUnplaced(list){
+  const box=document.getElementById("scheduleUnplaced");if(!box)return;
+  if(!list.length){box.innerHTML='';return;}
+  let html='<div class="schedule-unplaced"><h4>未排入课表的课程</h4>';
+  list.forEach(x=>{
+    const c=COURSES.find(co=>co.c===x.code);
+    html+='<div class="si-row"><div><b>'+esc(x.name)+'</b><div class="sub">'+(c?esc(c.cr+'学分 · '+CATMAP[c.cat]+' · '+c.req):'自定义课程')+' '+(x.weeks?' · 周次'+esc(x.weeks):'')+(x.room?' · '+esc(x.room):'')+'</div></div><div style="display:flex;gap:6px"><button class="mini" onclick="openScheduleForm(\''+x.id+'\')">编辑</button><button class="mini" style="color:#e07031" onclick="delSchedule(\''+x.id+'\')">删除</button></div></div>';
+  });
+  html+='</div>';
+  box.innerHTML=html;
+}
+function openScheduleForm(itemOrId){
+  let item=null;
+  if(typeof itemOrId==='string'){item=S.schedule.find(x=>x.id===itemOrId);}
+  else if(itemOrId&&typeof itemOrId==='object'){item=itemOrId;}
+  if(!item)item={id:uid(),code:"",name:"",day:1,start:1,end:1,room:"",weeks:DEFAULT_WEEKS,note:"",sample:false};
+  const isNew=!S.schedule.find(x=>x.id===item.id);
+  const opts='<option value="">自定义课程</option>'+COURSES.map(c=>'<option value="'+c.c+'" '+(item.code===c.c?'selected':'')+'>'+esc(c.n)+'（'+c.cr+'学分 · '+CATMAP[c.cat]+'）</option>').join('');
+  const dayOpts=[1,2,3,4,5,6,7].map(d=>'<option value="'+d+'"'+(item.day===d?' selected':'')+'>'+DAYS[d-1]+'</option>').join('');
+  const startOpts=SLOTS.map(s=>'<option value="'+s.n+'"'+(item.start===s.n?' selected':'')+'>'+s.n+'节 '+s.t+'</option>').join('');
+  const endOpts=SLOTS.map(s=>'<option value="'+s.n+'"'+(item.end===s.n?' selected':'')+'>'+s.n+'节 '+s.t+'</option>').join('');
+  const html='<h3>'+(isNew?'添加课表条目':'编辑课表条目')+'</h3>'+
+    '<div class="row"><div style="flex:1"><label class="f">关联课程</label><select id="schCourse">'+opts+'</select></div></div>'+
+    '<div class="row"><div style="flex:1"><label class="f">课程名称</label><input id="schName" value="'+esc(item.name)+'" placeholder="自定义名称"></div></div>'+
+    '<div class="row"><div style="flex:0 0 120px"><label class="f">星期</label><select id="schDay">'+dayOpts+'</select></div><div style="flex:0 0 150px"><label class="f">开始节次</label><select id="schStart">'+startOpts+'</select></div><div style="flex:0 0 150px"><label class="f">结束节次</label><select id="schEnd">'+endOpts+'</select></div></div>'+
+    '<div class="row"><div style="flex:1"><label class="f">教室 / 地点</label><input id="schRoom" value="'+esc(item.room)+'" placeholder="例如：余区-航海楼-207"></div><div style="flex:0 0 140px"><label class="f">上课周次</label><input id="schWeeks" value="'+esc(item.weeks)+'" placeholder="6-17"></div></div>'+
+    '<div class="row"><div style="flex:1"><label class="f">备注</label><input id="schNote" value="'+esc(item.note)+'" placeholder="例如：单周/双周"></div></div>'+
+    '<div class="foot"><button class="btn" onclick="closeModal()">取消</button>'+(isNew?'':'<button class="btn" style="color:#e07031" onclick="delSchedule(\''+item.id+'\');closeModal();">删除</button>')+'<button class="btn primary" onclick="saveSchedule(\''+item.id+'\')">保存</button></div>';
+  openModal(html);
+  const sel=document.getElementById('schCourse');
+  const nameInp=document.getElementById('schName');
+  const schStart=document.getElementById('schStart');
+  const schEnd=document.getElementById('schEnd');
+  sel.onchange=()=>{const c=COURSES.find(x=>x.c===sel.value);if(c){nameInp.value=c.n;}};
+  schStart.onchange=()=>{if(+schEnd.value<+schStart.value)schEnd.value=schStart.value;};
+  schEnd.onchange=()=>{if(+schEnd.value<+schStart.value)schEnd.value=schStart.value;};
+}
+function saveSchedule(id){
+  const sel=document.getElementById('schCourse');
+  const code=sel.value;
+  let name=document.getElementById('schName').value.trim();
+  if(!name){const c=COURSES.find(x=>x.c===code);name=c?c.n:'未命名';}
+  let day=parseInt(document.getElementById('schDay').value,10)||0;
+  let start=parseInt(document.getElementById('schStart').value,10)||0;
+  let end=parseInt(document.getElementById('schEnd').value,10)||0;
+  const room=document.getElementById('schRoom').value.trim();
+  const weeks=document.getElementById('schWeeks').value.trim();
+  const note=document.getElementById('schNote').value.trim();
+  if(!name){toast('请填写课程名称');return;}
+  if(start&&end&&end<start){const t=start;start=end;end=t;}
+  if(day<0)day=0;if(day>7)day=7;
+  if(start<0)start=0;if(start>13)start=13;
+  if(end<0)end=0;if(end>13)end=13;
+  let item=S.schedule.find(x=>x.id===id);
+  const isNew=!item;
+  if(!item)item={id:id,sample:false};
+  item.code=code;item.name=name;item.day=day;item.start=start;item.end=end;item.room=room;item.weeks=weeks;item.note=note;
+  if(isNew)S.schedule.push(item);
+  save();closeModal();renderSchedule();toast('已保存');
+}
+function delSchedule(id){S.schedule=S.schedule.filter(x=>x.id!==id);save();renderSchedule();toast('已删除');}
+function addScheduleFromPlan(){
+  const opts=COURSES.map(c=>'<option value="'+c.c+'">'+esc(c.n)+'（'+c.cr+'学分 · '+CATMAP[c.cat]+'）</option>').join('');
+  const html='<h3>从培养计划添加课程到课表</h3>'+
+    '<div class="hint">选择一门课程并设置上课时间；若时间暂未确定，可把「星期/节次」留空，它会显示在上方的「未排入课表」区域。</div>'+
+    '<div class="row"><div style="flex:1"><label class="f">课程</label><select id="planSchCourse">'+opts+'</select></div></div>'+
+    '<div class="row"><div style="flex:0 0 120px"><label class="f">星期</label><select id="planSchDay"><option value="0">暂不排课</option>'+[1,2,3,4,5,6,7].map(d=>'<option value="'+d+'">'+DAYS[d-1]+'</option>').join('')+'</select></div><div style="flex:0 0 150px"><label class="f">开始节次</label><select id="planSchStart">'+SLOTS.map(s=>'<option value="'+s.n+'">'+s.n+'节 '+s.t+'</option>').join('')+'</select></div><div style="flex:0 0 150px"><label class="f">结束节次</label><select id="planSchEnd">'+SLOTS.map(s=>'<option value="'+s.n+'">'+s.n+'节 '+s.t+'</option>').join('')+'</select></div></div>'+
+    '<div class="row"><div style="flex:1"><label class="f">教室</label><input id="planSchRoom" placeholder="余区-航海楼-207"></div><div style="flex:0 0 140px"><label class="f">周次</label><input id="planSchWeeks" value="'+DEFAULT_WEEKS+'"></div></div>'+
+    '<div class="foot"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="savePlanToSchedule()">添加</button></div>';
+  openModal(html);
+  const psStart=document.getElementById('planSchStart');
+  const psEnd=document.getElementById('planSchEnd');
+  psStart.onchange=()=>{if(+psEnd.value<+psStart.value)psEnd.value=psStart.value;};
+  psEnd.onchange=()=>{if(+psEnd.value<+psStart.value)psEnd.value=psStart.value;};
+}
+function savePlanToSchedule(){
+  const code=document.getElementById('planSchCourse').value;
+  const c=COURSES.find(x=>x.c===code);if(!c){toast('请选择课程');return;}
+  let day=parseInt(document.getElementById('planSchDay').value,10)||0;
+  let start=parseInt(document.getElementById('planSchStart').value,10)||0;
+  let end=parseInt(document.getElementById('planSchEnd').value,10)||0;
+  const room=document.getElementById('planSchRoom').value.trim();
+  const weeks=document.getElementById('planSchWeeks').value.trim();
+  if(day>0&&end<start){const t=start;start=end;end=t;}
+  if(day===0){start=0;end=0;}
+  if(start<0)start=0;if(start>13)start=13;
+  if(end<0)end=0;if(end>13)end=13;
+  S.schedule.push({id:uid(),code:c.c,name:c.n,day:day,start:start,end:end,room:room,weeks:weeks,note:'',sample:false});
+  save();closeModal();renderSchedule();toast('已添加 '+c.n);
+}
 function renderStats(){
   let earned=0,doneCnt=0,sumW=0,sumW4=0,hasScore=false;
   COURSES.forEach(c=>{const st=S.course[c.c];if(st&&st.done){earned+=c.cr;doneCnt++;const f=compFinal(st);if(f!=null){hasScore=true;sumW+=c.cr*f;sumW4+=c.cr*gpa4(f);}}});
@@ -1947,43 +2082,8 @@ function openCal(){
   openModal(html);
 }
 
-/* ===== 行业资讯 ===== */
-let newsFilter="all";
-function renderNews(){
-  const box=document.getElementById("newsList");if(!box)return;
-  let list=S.news.slice().sort((a,b)=>(b.date||"")<(a.date||"")?-1:1);
-  if(newsFilter!=="all")list=list.filter(n=>n.cat===newsFilter);
-  if(!list.length){box.innerHTML='<div class="empty">暂无该分类资讯</div>';}
-  else{
-    box.innerHTML=list.map(n=>{
-      return '<div class="news-card">'+
-        '<div class="top"><div class="ttl">'+esc(n.title)+'</div><div class="src">'+esc(n.source)+'</div></div>'+
-        '<div class="ds"><span class="ntag">'+esc(n.date)+'</span><span class="ntag" style="background:var(--news-soft);color:var(--news)">'+esc(n.cat)+'</span></div>'+
-        '<div class="sum">'+esc(n.summary)+'</div>'+
-        '<div class="meta">'+(n.url?'<a href="'+esc(n.url)+'" target="_blank" rel="noopener">阅读原文 →</a>':'')+
-        '<button class="mini" style="margin-left:auto" onclick="delNews(\''+n.id+'\')">删除</button></div>'+
-      '</div>';
-    }).join("");
-  }
-  const seg=document.getElementById("nsSeg");
-  if(seg){seg.innerHTML=[["all","全部"],["智能港口","智能港口"],["绿色航运","绿色航运"],["政策法规","政策法规"],["企业动态","企业动态"]].map(([k,v])=>'<div class="chip'+(newsFilter===k?" active":"")+'" data-f="'+k+'">'+v+'</div>').join("");
-    seg.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{newsFilter=ch.dataset.f;renderNews();});
-  }
-}
-function addNews(){
-  const title=document.getElementById("nsTitle").value.trim();
-  if(!title){toast("请填写标题");return;}
-  S.news.push({
-    id:uid(),title,date:document.getElementById("nsDate").value||fmt(TODAY),
-    cat:document.getElementById("nsCat").value,source:document.getElementById("nsSource").value.trim()||"手动添加",
-    url:document.getElementById("nsUrl").value.trim(),summary:document.getElementById("nsSum").value.trim()
-  });
-  save();document.getElementById("nsTitle").value="";document.getElementById("nsSource").value="";document.getElementById("nsUrl").value="";document.getElementById("nsSum").value="";renderNews();toast("已添加资讯");
-}
-function delNews(id){S.news=S.news.filter(x=>x.id!==id);save();renderNews();}
-
 /* ===== 关键日期日历（月视图 · 缩放 · 日明细 · 待办/日程双向同步 · 节假日） ===== */
-const CAL_COLORS={top:"#7e8fc4",todo:"#5b9bd5",cert:"#e0709f",plan:"#56b56a",math:"#2fa8a0",usual:"#ef8a5c",note:"#59b57c",news:"#4a90a4",holiday:"#e0533d",work:"#b08968",lecture:"#8b5cf6",course:"#0ea5a4"};
+const CAL_COLORS={top:"#7e8fc4",todo:"#5b9bd5",cert:"#e0709f",plan:"#56b56a",math:"#2fa8a0",usual:"#ef8a5c",note:"#59b57c",holiday:"#e0533d",work:"#b08968",lecture:"#8b5cf6",course:"#0ea5a4",winter:"#2f9bd6"};
 /* 待办颜色标记：创建待办时可选择，决定日历上的圆点颜色，做到“不同颜色=不同事项” */
 const TODO_CATS={study:{name:"学习",color:"#5b9bd5"},course:{name:"课程",color:"#0ea5a4"},lecture:{name:"讲座",color:"#8b5cf6"},exam:{name:"考试",color:"#e07031"},task:{name:"事务",color:"#56b56a"},urgent:{name:"紧急",color:"#e0533d"},life:{name:"生活",color:"#ef8a5c"}};
 let _tdCat="study",_evCat="study";
@@ -2044,6 +2144,16 @@ const HOLIDAYS=(function(){const o={};
   add(["2029-09-21","2029-09-22","2029-09-23"],"中秋(参考)");
   add(["2029-10-01","2029-10-02","2029-10-03","2029-10-04","2029-10-05","2029-10-06","2029-10-07"],"国庆(参考)");
   return o;})();
+/* 自定义假期（寒假/暑假等）：由用户在日历中维护，区别于法定节假日，用冬季蓝渲染 */
+function buildBreakMap(){
+  const o={};
+  (S.breaks||[]).forEach(b=>{
+    const s=parseD(b.start),e=parseD(b.end);
+    if(!s||!e)return;
+    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))o[fmt(new Date(d))]={name:b.name||"假期",type:"winter"};
+  });
+  return o;
+}
 function loadHolidaysCached(){
   /* 内置 HOLIDAYS 永远是兜底，联网缓存只做增量覆盖，防止残缺缓存吞掉内置节日 */
   const out={};
@@ -2102,7 +2212,6 @@ function collectCalMap(){
   ((S.math&&S.math.goals)||[]).forEach(g=>push(g.due,"math","数学·"+g.text));
   (S.usual||[]).forEach(e=>push(e.date,"usual",e.assign));
   (S.notes||[]).forEach(n=>push(n.date,"note",n.title));
-  (S.news||[]).forEach(n=>push(n.date,"news",n.title));
   /* 待办：计划日 + 截止日均落入日历（修复未同步）；圆点颜色取待办自身的颜色标记 */
   (S.todos||[]).forEach(t=>{
     const col=catColor(t.cat);
@@ -2114,6 +2223,9 @@ function collectCalMap(){
   /* 法定节假日 */
   const hol=loadHolidaysCached();
   Object.keys(hol).forEach(d=>{const it=hol[d];if(it.type==="work")push(d,"work",it.name);else push(d,"holiday",it.name);});
+  /* 自定义假期（寒假/暑假等）：由用户在日历中维护，用冬季蓝渲染 */
+  const wbm=buildBreakMap();
+  Object.keys(wbm).forEach(d=>{const it=wbm[d];push(d,it.type,it.name,CAL_COLORS.winter);});
   return map;
 }
 function buildMonthSVG(y,m,map){
@@ -2126,14 +2238,16 @@ function buildMonthSVG(y,m,map){
     const col=(idx+d-1)%7,row=Math.floor((idx+d-1)/7);
     const gx=col*cellW,gy=gridTop+row*cellH,k=fmt(new Date(y,m,d));
     const ev=map[k]||[];
-    const isHol=ev.some(e=>e.type==="holiday"),isWork=ev.some(e=>e.type==="work");
-    const bg=isHol?"#fff4f1":(isWork?"#f7f1e8":"#fff");
-    const stroke=isHol?"#f3c9bd":(isWork?"#e2cdb0":"#eef1f4");
+    const isHol=ev.some(e=>e.type==="holiday"),isWork=ev.some(e=>e.type==="work"),isWinter=ev.some(e=>e.type==="winter");
+    const bg=isWinter?"#eaf6fc":(isHol?"#fff4f1":(isWork?"#f7f1e8":"#fff"));
+    const stroke=isWinter?"#bfe0f2":(isHol?"#f3c9bd":(isWork?"#e2cdb0":"#eef1f4"));
     s+='<g class="cal-day'+(ev.length?' has':'')+'" onclick="openDay(\''+k+'\')">';
     s+='<rect class="calcell" x="'+gx+'" y="'+gy+'" width="'+(cellW-4)+'" height="'+(cellH-4)+'" rx="9" fill="'+bg+'" stroke="'+stroke+'"/>';
     s+='<text x="'+(gx+11)+'" y="'+(gy+22)+'" font-size="15" font-weight="700" fill="#374151">'+d+'</text>';
-    if(isHol)s+='<text x="'+(gx+cellW-12)+'" y="'+(gy+22)+'" text-anchor="end" font-size="10" font-weight="700" fill="#e0533d">休</text>';
-    if(isWork)s+='<text x="'+(gx+cellW-12)+'" y="'+(gy+22)+'" text-anchor="end" font-size="10" font-weight="700" fill="#b08968">班</text>';
+    let tagX=gx+cellW-12;
+    if(isHol){s+='<text x="'+tagX+'" y="'+(gy+22)+'" text-anchor="end" font-size="10" font-weight="700" fill="#e0533d">休</text>';tagX-=15;}
+    if(isWinter){s+='<text x="'+tagX+'" y="'+(gy+22)+'" text-anchor="end" font-size="10" font-weight="700" fill="#2f9bd6">寒</text>';tagX-=15;}
+    if(isWork){s+='<text x="'+tagX+'" y="'+(gy+22)+'" text-anchor="end" font-size="10" font-weight="700" fill="#b08968">班</text>';}
     if(k===fmt(TODAY))s+='<rect x="'+(gx+2)+'" y="'+(gy+2)+'" width="'+(cellW-8)+'" height="'+(cellH-8)+'" rx="8" fill="none" stroke="#7e8fc4" stroke-width="2"/>';
     if(ev.length){
       /* 每个“颜色”一个圆点（最多 8 个）：不同颜色标记 = 不同事项，不再只显示首个类型 */
@@ -2154,7 +2268,7 @@ function renderCalendar(){
   box.innerHTML=buildMonthSVG(calY,calM,map);
   document.getElementById("calLbl").textContent=calY+"年 "+(calM+1)+"月";
   const legend=document.getElementById("calLegend");
-  if(legend)legend.innerHTML='<span><i style="background:#7e8fc4"></i>考研倒计时</span><span><i style="background:#5b9bd5"></i>待办</span><span><i style="background:#e0709f"></i>证书/节点</span><span><i style="background:#56b56a"></i>阶段目标</span><span><i style="background:#2fa8a0"></i>数学目标</span><span><i style="background:#ef8a5c"></i>作业成绩</span><span><i style="background:#8b5cf6"></i>讲座</span><span><i style="background:#0ea5a4"></i>课程</span><span><i style="background:#e0533d"></i>法定节假日</span><span><i style="background:#b08968"></i>补班</span>';
+  if(legend)legend.innerHTML='<span><i style="background:#7e8fc4"></i>考研倒计时</span><span><i style="background:#5b9bd5"></i>待办</span><span><i style="background:#e0709f"></i>证书/节点</span><span><i style="background:#56b56a"></i>阶段目标</span><span><i style="background:#2fa8a0"></i>数学目标</span><span><i style="background:#ef8a5c"></i>作业成绩</span><span><i style="background:#8b5cf6"></i>讲座</span><span><i style="background:#0ea5a4"></i>课程</span><span><i style="background:#e0533d"></i>法定节假日</span><span><i style="background:#b08968"></i>补班</span><span><i style="background:#2f9bd6"></i>假期</span>';
   const hs=document.getElementById("calHolSrc");
   if(hs){
     /* 显示节假日数据统计：内置条数 + 本月节假日，方便一眼确认数据已加载 */
@@ -2172,16 +2286,16 @@ function evActions(ns,id){
 }
 function openDay(dateStr){
   const k=dateStr;if(!parseD(dateStr))return;
-  const items={todo:[],cert:[],plan:[],math:[],usual:[],note:[],news:[],lecture:[],course:[]};
+  const items={todo:[],cert:[],plan:[],math:[],usual:[],note:[],lecture:[],course:[],winter:[]};
   (S.todos||[]).forEach(t=>{if((t.plan===k||t.due===k)&&!t.done)items.todo.push({id:t.id,text:t.text,pri:t.pri,cat:t.cat,d:t.due&&t.due!==t.plan?("截止 "+t.due.slice(5)):"",plan:(t.plan&&t.plan!==k)?("计划 "+t.plan.slice(5)):""});});
   (S.certs||[]).forEach(c=>{if(c.due===k)items.cert.push(c.name+(c.note?(" · "+c.note):""));});
   (S.plans||[]).forEach(p=>{if(p.due===k)items.plan.push(p.text);});
   ((S.math&&S.math.goals)||[]).forEach(g=>{if(g.due===k)items.math.push("数学·"+g.text);});
   (S.usual||[]).forEach(e=>{if(e.date===k)items.usual.push(e.assign+"（"+e.course+" · "+e.knowledge+" · "+e.score+"/"+e.max+"）");});
   (S.notes||[]).forEach(n=>{if(n.date===k)items.note.push(n.title||"（无主题）");});
-  (S.news||[]).forEach(n=>{if(n.date===k)items.news.push(n.title);});
   (S.events||[]).forEach(e=>{if(e.date===k&&items[e.type])items[e.type].push({id:e.id,title:e.title,note:e.note,course:e.course});});
   const hol=loadHolidaysCached();if(hol[k]){if(hol[k].type==="work")items.work=items.work||[];if(hol[k].type==="work")items.work.push(hol[k].name);else{items.holiday=items.holiday||[];items.holiday.push(hol[k].name);}}
+  (S.breaks||[]).forEach(b=>{if(dateInRange(k,b.start,b.end)){items.winter=items.winter||[];items.winter.push(b.name+"（"+b.start+" ~ "+b.end+"）");}});
   const secFmt=[
     ["当日待办",items.todo,"#5b9bd5",x=>'<div style="display:flex;gap:8px;align-items:center"><span class="catdot" style="background:'+catColor(x.cat)+'" title="'+catName(x.cat)+'"></span><span class="pill" style="background:#eef3fb;color:#5b9bd5">'+(x.pri||"P2")+'</span><b>'+esc(x.text)+'</b>'+(x.plan?' <span class="cd soon">'+x.plan+'</span>':'')+(x.d?' <span class="cd urg">'+x.d+'</span>':'')+'</div>',x=>evActions("todo",x.id)],
     ["证书 / 节点",items.cert,"#e0709f",t=>'<div>'+esc(t)+'</div>',null],
@@ -2191,9 +2305,9 @@ function openDay(dateStr){
     ["讲座",items.lecture,"#8b5cf6",x=>'<div><b>'+esc(x.title)+'</b>'+(x.course?' <span class="ntag">'+esc(x.course)+'</span>':'')+(x.note?' <span style="color:#9ca3af">'+esc(x.note)+'</span>':'')+'</div>',x=>evActions("event",x.id)],
     ["课程",items.course,"#0ea5a4",x=>'<div><b>'+esc(x.title)+'</b>'+(x.course?' <span class="ntag">'+esc(x.course)+'</span>':'')+(x.note?' <span style="color:#9ca3af">'+esc(x.note)+'</span>':'')+'</div>',x=>evActions("event",x.id)],
     ["复盘笔记",items.note,"#59b57c",t=>'<div>'+esc(t)+'</div>',null],
-    ["行业资讯",items.news,"#4a90a4",t=>'<div>'+esc(t)+'</div>',null],
     ["法定节假日",items.holiday||[],"#e0533d",t=>'<div>'+esc(t)+'</div>',null],
-    ["调休补班",items.work||[],"#b08968",t=>'<div>'+esc(t)+'</div>',null]
+    ["调休补班",items.work||[],"#b08968",t=>'<div>'+esc(t)+'</div>',null],
+    ["假期",items.winter||[],"#2f9bd6",t=>'<div>'+esc(t)+'</div>',null]
   ];
   let body=secFmt.filter(s=>s[1].length).map(([lab,arr,col,fmt,acts])=>{
     return '<div style="margin-bottom:12px"><div style="font-weight:700;color:'+col+';font-size:13px;margin-bottom:5px">'+lab+'（'+arr.length+'）</div>'+
@@ -2264,6 +2378,45 @@ function delEvent(ns,id){
   closeModal();toast("已删除");
 }
 function openCalModule(){switchTab("p9");calToday();syncHolidays();}
+
+/* ===== 自定义假期（寒假 / 暑假等，可增删改） ===== */
+function dateInRange(k,start,end){const d=parseD(k),s=parseD(start),e=parseD(end);return !!(d&&s&&e&&d>=s&&d<=e);}
+function breakDays(b){const s=parseD(b.start),e=parseD(b.end);if(!s||!e)return 0;return Math.round((e-s)/864e5)+1;}
+function openBreaksManager(){
+  const list=(S.breaks||[]).map(b=>{
+    const days=breakDays(b);
+    return '<div class="si-row"><div><b>'+esc(b.name||"假期")+'</b> <span class="sub">'+esc(b.start)+' ~ '+esc(b.end)+' · 共 '+days+' 天</span></div>'+
+      '<div style="display:flex;gap:6px"><button class="mini" onclick="openBreakForm(\''+b.id+'\')">编辑</button><button class="mini" style="color:#e07031" onclick="delBreak(\''+b.id+'\')">删</button></div></div>';
+  }).join("")||'<div class="empty">还没有自定义假期。点击「＋ 添加假期」添加寒假 / 暑假等校历时段。</div>';
+  const html='<h3>管理假期（寒假 / 暑假等）</h3>'+
+    '<div class="hint">假期会在日历月视图以冬季蓝高亮，并计入当日明细。可用于标记寒假、暑假等校历时段，随每年校历自行调整。</div>'+
+    list+
+    '<div class="foot"><button class="btn primary" onclick="openBreakForm()">＋ 添加假期</button><button class="btn" onclick="closeModal()">关闭</button></div>';
+  openModal(html);
+}
+function openBreakForm(id){
+  let b=null;if(id)b=(S.breaks||[]).find(x=>x.id===id);
+  const html='<h3>'+(b?'编辑':'添加')+'假期</h3>'+
+    '<div class="row"><div style="flex:1"><label class="f">名称</label><input id="brName" placeholder="例如：寒假 / 暑假" value="'+esc(b?b.name:"寒假")+'"></div></div>'+
+    '<div class="row"><div style="flex:1"><label class="f">开始日期</label><input id="brStart" type="date" value="'+esc(b?b.start:"")+'"></div><div style="flex:1"><label class="f">结束日期</label><input id="brEnd" type="date" value="'+esc(b?b.end:"")+'"></div></div>'+
+    '<div class="hint">例：寒假 2027-01-18 至 2027-02-28。结束日期须不早于开始日期。</div>'+
+    '<div class="foot"><button class="btn" onclick="closeModal()">取消</button>'+(b?'<button class="btn" style="background:#fdecea;color:#e07031" onclick="delBreak(\''+b.id+'\')">删除</button>':'')+'<button class="btn primary" onclick="saveBreak(\''+(id||"")+'\')">保存</button></div>';
+  openModal(html);
+}
+function saveBreak(id){
+  const name=document.getElementById("brName").value.trim()||"假期";
+  const start=document.getElementById("brStart").value;
+  const end=document.getElementById("brEnd").value;
+  if(!start||!end){toast("请填写开始与结束日期");return;}
+  if(parseD(end)<parseD(start)){toast("结束日期不能早于开始日期");return;}
+  if(id){const b=(S.breaks||[]).find(x=>x.id===id);if(b){b.name=name;b.start=start;b.end=end;}}
+  else{(S.breaks=S.breaks||[]).push({id:uid(),name:name,start:start,end:end});}
+  save();closeModal();renderCalendar();toast("已保存");
+}
+function delBreak(id){
+  S.breaks=(S.breaks||[]).filter(x=>x.id!==id);
+  save();closeModal();renderCalendar();toast("已删除");
+}
 
 /* ===== 笔记复盘 · 录音/PPT 自动生成 ===== */
 function fillGenCourse(){const sel=document.getElementById("ntGenCourse");if(sel)sel.innerHTML='<option value="">（未关联）</option>'+COURSES.filter(c=>c.cat!=="实践").map(c=>'<option value="'+c.n+'">'+c.n+'</option>').join("");}
@@ -2893,27 +3046,6 @@ function exportNoteMarkdown(id){
   toast("已导出 Markdown");
 }
 
-/* ===== 行业资讯 · 自动简报同步 ===== */
-function showSyncStatus(state,txt){const el=document.getElementById("newsync");if(!el)return;el.querySelector(".dot").className="dot"+(state==="ok"?" ok":state==="err"?" err":"");document.getElementById("newsyncTxt").textContent=txt;}
-function syncBriefing(){
-  showSyncStatus("","同步中…");
-  fetch("latest_briefing.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{
-    if(!j||!Array.isArray(j.items))throw 0;
-    let added=0;const seen=new Set((S.news||[]).map(n=>n.title+"|"+n.date));
-    j.items.forEach(it=>{const key=it.title+"|"+it.date;if(!seen.has(key)){S.news.push({id:uid(),title:it.title,date:it.date,cat:it.cat||"智能港口",source:it.source||"每日简报",url:it.url||"",summary:it.summary||"",synced:true});added++;}});
-    if(added){save();renderNews();showSyncStatus("ok","已同步 +"+added+" 条 ("+(j.date||"")+")");toast("简报已同步 "+added+" 条");}
-    else showSyncStatus("ok","已是最新 ("+(j.date||"")+")");
-  }).catch(e=>{showSyncStatus("err","未连接(本地文件)");});
-}
-function syncFromFile(file){
-  const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||!Array.isArray(j.items))throw 0;
-    let added=0;const seen=new Set((S.news||[]).map(n=>n.title+"|"+n.date));
-    j.items.forEach(it=>{const key=it.title+"|"+it.date;if(!seen.has(key)){S.news.push({id:uid(),title:it.title,date:it.date,cat:it.cat||"智能港口",source:it.source||"每日简报",url:it.url||"",summary:it.summary||"",synced:true});added++;}});
-    if(added){save();renderNews();showSyncStatus("ok","已从文件同步 +"+added+" 条");toast("已从文件同步 "+added+" 条");}
-    else toast("文件内无新简报");
-  }catch(e){toast("文件格式错误");}};fr.readAsText(file);
-}
-
 /* ===== 导出/导入 ===== */
 function exportJSON(){
   const data=JSON.stringify(S,null,2);
@@ -2934,7 +3066,7 @@ function exportJSON(){
 }
 function mergeState(base,imp){
   if(!imp||typeof imp!=="object")return base;
-  const arrKeys=["todos","certs","notes","plans","usual","news","events"];
+  const arrKeys=["todos","certs","notes","plans","usual","events","schedule","breaks"];
   arrKeys.forEach(k=>{
     if(!Array.isArray(base[k]))base[k]=[];
     const impArr=Array.isArray(imp[k])?imp[k]:[];
@@ -2995,8 +3127,9 @@ function doClear(){
   S.plans=S.plans.filter(t=>!t.sample);
   if(S.math){S.math.checkins=S.math.checkins.filter(t=>!t.sample);S.math.goals=S.math.goals.filter(t=>!t.sample);}
   S.usual=S.usual.filter(t=>!t.sample);
+  S.schedule=S.schedule.filter(t=>!t.sample);
+  S.breaks=S.breaks.filter(t=>!t.sample);
   if(S.targetSchool&&S.targetSchool.sample)S.targetSchool=null;
-  S.news=S.news.filter(t=>!t.sample);
   S.course={};save();closeModal();renderAll();toast("已清空示例数据");
 }
 
@@ -3026,18 +3159,18 @@ function switchTab(id){
   document.querySelectorAll('.tab[data-p="'+id+'"]').forEach(x=>x.classList.add("active"));
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
-  const titles={p1:"课程地图",p2:"待办计划",p5:"数学板块",p3:"保研作战",p4:"笔记复盘",p6:"平时成绩",p7:"目标院校",p8:"行业资讯",p9:"关键日期"};
+  const titles={p1:"课程地图",p2:"待办计划",p5:"数学板块",p3:"保研作战",p4:"笔记复盘",p6:"平时成绩",p7:"目标院校",p9:"关键日期"};
   document.getElementById("pageTitle").textContent=titles[id];
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* ===== 渲染全部 ===== */
 function renderAll(){
-  renderHero();renderToday();renderStats();renderCourses();
+  renderHero();renderToday();renderStats();renderCourses();renderSchedule();
   renderTodos();renderPlans();renderCerts();renderNotes();
   renderMathStats();renderMathCourses();renderMathCheckins();renderMathGoals();
-  renderUsual();renderNews();renderCalendar();
-  const total=S.todos.length+S.certs.length+S.notes.length+S.plans.length+(S.math?S.math.checkins.length+S.math.goals.length:0)+S.usual.length+(S.targetSchool?1:0)+S.news.length;
+  renderUsual();renderCalendar();
+  const total=S.todos.length+S.certs.length+S.notes.length+S.plans.length+(S.math?S.math.checkins.length+S.math.goals.length:0)+S.usual.length+(S.targetSchool?1:0);
   const tip=document.querySelector(".tip");
   if(total>=30&&!tip){const d=document.createElement("div");d.className="tip";d.textContent="数据已积累 "+total+" 条，建议点右上角「导出」做一份备份，防止丢失。";document.querySelector("main").parentNode.insertBefore(d,document.querySelector("main"));}
 }
@@ -3057,12 +3190,11 @@ document.getElementById("ntAdd").onclick=addNote;
 document.getElementById("mcAdd").onclick=addMathCheckin;
 document.getElementById("mgAdd").onclick=addMathGoal;
 document.getElementById("usAdd").onclick=addUsual;
-document.getElementById("nsAdd").onclick=addNews;
 document.getElementById("ntGen").onclick=genNote;
+document.getElementById("schAdd").onclick=()=>openScheduleForm({day:1,start:1,end:1});
+document.getElementById("schFill").onclick=addScheduleFromPlan;
 bindNoteFile("ntTranscriptFile","ntTranscriptPick","ntTranscriptName","transcript");
 bindNoteFile("ntPptFile","ntPptPick","ntPptName","ppt");
-document.getElementById("btnSync").onclick=()=>document.getElementById("syncFile").click();
-document.getElementById("syncFile").onchange=e=>{if(e.target.files[0])syncFromFile(e.target.files[0]);e.target.value="";};
 document.getElementById("mask").onclick=e=>{if(e.target.id==="mask")closeModal();};
 
 /* ===== 启动 ===== */
@@ -3072,8 +3204,6 @@ renderCatPick("tdCatPick","study",k=>_tdCat=k);
 if(!document.getElementById("tdPlan").value)document.getElementById("tdPlan").value=fmt(TODAY);
 if(!document.getElementById("mcDate").value)document.getElementById("mcDate").value=fmt(TODAY);
 if(!document.getElementById("usDate").value)document.getElementById("usDate").value=fmt(TODAY);
-const nsDate=document.getElementById("nsDate");if(nsDate&&!nsDate.value)nsDate.value=fmt(TODAY);
-syncBriefing();
 /* 每分钟检查日期是否变化，确保倒计时与“今天要处理”动态更新 */
 setInterval(()=>{
   const nd=new Date();nd.setHours(0,0,0,0);
