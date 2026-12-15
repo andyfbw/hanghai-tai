@@ -3068,13 +3068,15 @@ function cloudCreate(){
   if(!token){toast("请先填写 GitHub Token");return;}
   if(!/^gh[pousr]_/.test(token)){toast("Token 格式不对（应以 ghp_ 等开头）");return;}
   if(dev)CLOUD.dev=dev;
-  if(gist){CLOUD.token=token;CLOUD.gist=gist;cloudSaveCfg();closeModal();cloudStatus("同步中…","busy");cloudPull(true);return;}
+  /* 关键：cloudHeaders() 读的是全局 CLOUD.token，必须在发请求前赋值，否则首次创建时请求头为空 → 401 */
+  CLOUD.token=token;
+  if(gist){CLOUD.gist=gist;cloudSaveCfg();closeModal();cloudStatus("同步中…","busy");cloudPull(true);return;}
   cloudStatus("创建中…","busy");
   fetch(CLOUD_API+"/gists",{method:"POST",headers:cloudHeaders(true),
     body:JSON.stringify({description:"我的航海台 · 学习数据同步（请勿手动修改）",public:false,files:{[CLOUD_FILE]:{content:cloudPack()}}})})
   .then(r=>r.ok?r.json():r.text().then(t=>Promise.reject(new Error("HTTP "+r.status+" "+t.slice(0,100)))))
   .then(g=>{
-    CLOUD.token=token;CLOUD.gist=g.id;cloudSaveCfg();
+    CLOUD.gist=g.id;cloudSaveCfg();
     try{localStorage.setItem(PFX+"gist_at",String(cloudNow()));}catch(e){}
     CLOUD.dirty=false;closeModal();cloudStatus("已云同步","ok");cloudStart();
     openModal('<h3>✅ 云端已创建</h3><div class="cloud-steps"><div class="cloud-step">私有 Gist ID：<code>'+esc(g.id)+'</code></div>'+
@@ -3114,13 +3116,40 @@ function cloudOpen(){
       '<div class="cloud-step"><b>② 第一台设备</b>：填 Token、设备名 → 点「创建云端」。<b>其他设备</b>：填同样的 Token + 创建时得到的 Gist ID → 点「连接云端」。</div>'+
       '<div class="cloud-step" style="color:#8a5a12;background:#fff8e6;border:1px solid #f5e0a8;border-radius:9px;padding:9px">⚠️ Token 只保存在<b>本机浏览器</b>，不会写进网页文件。它可读写你账号下的 Gist，请勿发到群里；建议单独注册一个小号专用于同步。</div>'+
     '</div>'+
-    '<div class="row"><div style="flex:1"><label class="f">GitHub Token（classic，勾选 gist）</label><input id="cloudToken" type="password" value="'+esc(CLOUD.token)+'" placeholder="ghp_..." autocomplete="off"></div></div>'+
+    '<div class="row"><div style="flex:1"><label class="f">GitHub Token（classic，勾选 gist）</label><input id="cloudToken" type="text" value="'+esc(CLOUD.token)+'" placeholder="ghp_..." autocomplete="off" spellcheck="false" oninput="cloudTokenInfo()"><div id="cloudTokenInfo" class="hint" style="margin-top:6px"></div></div></div>'+
     '<div class="row"><div style="flex:1"><label class="f">Gist ID（第一台设备留空，创建后复制给其它设备）</label><input id="cloudGist" value="'+esc(CLOUD.gist)+'" placeholder="例如 0a1b2c3d..." autocomplete="off"></div></div>'+
     '<div class="row"><div style="flex:1"><label class="f">设备名（用于识别是谁改的）</label><input id="cloudDev" value="'+esc(CLOUD.dev)+'" placeholder="手机 / 平板 / 电脑"></div></div>'+
     (on?'<div class="hint" style="margin-top:10px">当前状态：'+esc(document.getElementById("cloudBadgeText").textContent)+'　·　已连接 Gist <code>'+esc(CLOUD.gist)+'</code></div>':'')+
     '<div class="foot">'+(on?'<button class="btn" onclick="cloudDisconnect()">断开</button><button class="btn" onclick="cloudPull(true)">拉取云端</button><button class="btn" onclick="cloudPush(true)">上传本机</button>':'')+
-      '<button class="btn" onclick="cloudCreate()">创建云端</button><button class="btn primary" onclick="cloudConnect()">连接云端</button></div>';
+      '<button class="btn" onclick="cloudTestToken()">测试 Token</button><button class="btn" onclick="cloudCreate()">创建云端</button><button class="btn primary" onclick="cloudConnect()">连接云端</button></div>'+
+    '<div id="cloudTestOut" style="margin-top:12px;font-size:13px;line-height:1.6"></div>';
   openModal(h);
+  cloudTokenInfo();
+}
+function cloudTokenInfo(){
+  const el=document.getElementById("cloudToken"),out=document.getElementById("cloudTokenInfo");
+  if(!el||!out)return;
+  const v=el.value.trim();
+  if(!v){out.textContent="";return;}
+  const ok=/^gh[pousr]_[A-Za-z0-9]{30,}$/.test(v);
+  out.innerHTML="长度 "+v.length+" 位 · 前缀 "+esc(v.slice(0,4))+" · 结尾 "+esc(v.slice(-4))+"　"+
+    (ok?'<span style="color:var(--green)">格式正常</span>':'<span style="color:var(--red)">格式可疑：classic Token 通常 40 位、ghp_ 开头，检查是否复制完整或混入空格</span>');
+}
+async function cloudTestToken(){
+  const el=document.getElementById("cloudToken"),out=document.getElementById("cloudTestOut");
+  const token=el?el.value.trim():"";
+  if(!token){toast("请先填 Token");return;}
+  out.innerHTML='<span style="color:var(--sub)">测试中…</span>';
+  try{
+    const r=await fetch(CLOUD_API+"/user",{headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",Authorization:"token "+token}});
+    if(r.status===401){out.innerHTML='<span style="color:var(--red)">❌ 无效：GitHub 不认这串 Token。重新生成一个 classic（勾 gist、No expiration），生成后立刻复制完整 40 位。</span>';return;}
+    if(!r.ok){out.innerHTML='<span style="color:var(--red)">❌ HTTP '+r.status+'：'+esc((await r.text()).slice(0,80))+'</span>';return;}
+    const u=await r.json();
+    let gistOk="未知";
+    const gr=await fetch(CLOUD_API+"/gists?per_page=1",{headers:{Accept:"application/vnd.github+json",Authorization:"token "+token}});
+    gistOk=gr.ok?"有 gist 权限":(gr.status===403?"无 gist 权限（重新生成时勾选 gist）":"HTTP "+gr.status);
+    out.innerHTML='<span style="color:var(--green)">✅ Token 有效，账号：'+esc(u.login)+'</span><br>gist 权限：'+esc(gistOk);
+  }catch(e){out.innerHTML='<span style="color:var(--red)">❌ 网络错误：'+esc((e&&e.message)||"无法连接 GitHub")+'</span>';}
 }
 function cloudInit(){
   cloudLoadCfg();
