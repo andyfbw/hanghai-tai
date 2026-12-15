@@ -2477,7 +2477,7 @@ function rvAddDays(ds,n){
 /* —— 科目层 —— */
 function rvShort(t){
   let x=String(t||"").replace(/\s+/g,"");
-  x=x.replace(/(期末)?(每日)?复习计划$/,"").replace(/备考计划$/,"").replace(/复习计划$/,"");
+  x=x.replace(/(期末)?(每日)?复习计划$/,"").replace(/备考计划$/,"").replace(/复习计划$/,"").replace(/每日计划$/,"");
   return x||"未命名科目";
 }
 function rvSeed(){
@@ -2673,9 +2673,10 @@ function rvCutLiteral(src,marker,open,close){
   return null;
 }
 function rvParseHTML(text){
-  const st=rvCutLiteral(text,"const STAGES=","{","}");
+  /* 兼容两版计划模板：旧版 const STAGES= / #methodView|#indexView；新版 const GROUPS= / #listView */
+  const st=rvCutLiteral(text,"const STAGES=","{","}")||rvCutLiteral(text,"const GROUPS=","{","}");
   const dt=rvCutLiteral(text,"const DATA=","[","]");
-  if(!st||!dt)throw new Error("没找到 STAGES / DATA 数据块，确认是复习计划模板页");
+  if(!st||!dt)throw new Error("没找到 STAGES/GROUPS / DATA 数据块，确认是复习计划模板页");
   const raw=new Function("return {S:"+st+",D:"+dt+"}")();
   const stages=Object.keys(raw.S).map(k=>({k:k,c:RV_STAGE_HEX[raw.S[k].c]||(String(raw.S[k].c||"").indexOf("var(")===0?"#64748b":raw.S[k].c),n:raw.S[k].n||0}));
   const days=raw.D.map(x=>({d:x.d,s:x.s||"",c:x.c||"",t:x.t||"",o:x.o||"",z:x.z||"",done:false,delay:0}));
@@ -2683,7 +2684,7 @@ function rvParseHTML(text){
   try{doc=new DOMParser().parseFromString(text,"text/html");}catch(e){doc=null;}
   const txt=el=>el?String(el.textContent||"").replace(/\s+/g," ").trim():"";
   const one=sel=>{if(!doc)return null;try{return doc.querySelector(sel);}catch(e){return null;}};
-  const scope=one("#methodView")||one("#indexView")||doc;
+  const scope=one("#methodView")||one("#indexView")||one("#listView")||doc;
   let heads=[],rows=[];
   if(doc&&scope){
     const tbl=scope.querySelector?scope.querySelector("table"):null;
