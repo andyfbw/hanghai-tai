@@ -889,6 +889,127 @@ body:has(.ftMini:not([hidden])) main{padding-bottom:200px}
  .mcMarks{position:static;max-width:none;max-height:14px;flex-basis:100%;justify-content:center}
  .mcDate{font-size:max(12px,calc(14px * var(--cal-scale)))}
 }
+
+#journal .logHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#journal .logHeading h3{margin:0}
+:is(#journal,#planner,#recap) .logFold{min-width:0;max-width:100%;margin:0;padding:0;border:0;background:none}
+:is(#journal,#planner,#recap) .logFold>summary{display:flex;align-items:center;justify-content:center;gap:9px;width:fit-content;min-height:40px;padding:6px 13px;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:600;color:#315875;background:#f3f7fa;border-radius:10px;list-style:none}
+.logFold>summary::-webkit-details-marker{display:none}
+.logFold>summary:after{content:'';width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin-top:-3px}
+.logFold[open]>summary:after{transform:rotate(225deg);margin-top:3px}
+.logTools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+#journal .trace .jlact:has(.logFold[open]){flex-basis:100%}
+#journal .trace .jlrow:has(.logFold:not([open]))>div:first-child{flex:1 1 145px}
+#journal .trace .jlact .logTools button{min-height:40px}
+@media(pointer:coarse),(max-width:760px){:is(#journal,#planner,#recap) .logFold>summary,#journal .trace .jlact .logTools button,#journal .logHeading .jlbtn{min-height:44px}}
+
+#planner{scroll-margin-top:105px}
+:is(#journal,#planner) .late36{display:inline-block;white-space:nowrap;margin:2px 0 2px 8px;padding:2px 8px;background:#fff0e9;color:#a23419;border-radius:7px;font-size:12px;font-weight:650;vertical-align:middle}
+#resources .rvStages36{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}
+#resources .rvStage36{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;background:#f6f9fc;color:#264965;padding:12px;border-radius:12px;border:1px solid #dfe8ef;cursor:pointer;font:inherit;font-size:13px;overflow-wrap:anywhere}
+#resources .rvStage36:hover{border-color:#558da0}
+#resources .rvStage36 b{color:#a23419}
+#resources .rvStage36 progress{grid-column:1/-1;width:100%;height:7px;accent-color:#147971}
+#resources #rvTabSeg[hidden]{display:none}
+#planner .scope36{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;color:#13685e;font-weight:650}
+#planner .ref36 summary{font-size:13px;cursor:pointer;color:#286984;padding:7px 0}
+#planner .ref36 p{white-space:pre-wrap;font-size:13px;margin:5px 0}
+/* Native date/time dimensions and safe modal layout (iOS/iPadOS Safari). */
+:where(main,#mask) :is(input[type="date"],input[type="time"],input[type="datetime-local"],input[type="month"],input[type="week"]){
+ -webkit-appearance:none;appearance:none;
+ box-sizing:border-box;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;
+ min-height:44px;font-size:16px;vertical-align:middle;
+}
+:where(main,#mask) :is(input[type="date"],input[type="time"],input[type="datetime-local"],input[type="month"],input[type="week"])::-webkit-date-and-time-value{
+ margin:0;padding:0;text-align:left;min-width:0;max-width:100%;
+}
+:where(main,#mask) :is(input[type="date"],input[type="time"],input[type="datetime-local"])::-webkit-datetime-edit{
+ min-width:0;padding:0;
+}
+#mask :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea){
+ display:block;box-sizing:border-box;min-width:0;min-inline-size:0;max-width:100%;max-inline-size:100%;
+}
+#mask :is(input[type="date"],input[type="time"],input[type="datetime-local"]){
+ width:100%;inline-size:100%;padding:8px 10px;min-height:44px;
+}
+#mask :is(.row,.formpair) > *,#mask label{min-width:0;min-inline-size:0;max-width:100%}
+#mask .btn{max-width:100%;white-space:normal;justify-content:center}
+#mask.mask{
+ top:0;left:0;right:0;bottom:auto;height:100vh;height:100dvh;
+ padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));
+ box-sizing:border-box;
+}
+#mask:not(.fullscreen) .modal{max-height:100%;max-width:min(520px,100%);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-width:0}
+#mask.fullscreen .modal{width:100%;max-width:100%;max-height:100%;min-width:0}
+#mask.fullscreen .modal:has(.dp){width:100%;max-width:100%;height:100%;max-height:100%;min-height:0}
+#mask .dp{width:100%;min-width:0;min-height:0}
+#mask .dpHeader{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,240px);align-items:center;gap:14px;padding:14px 20px}
+#mask .dpHeader>*{min-width:0}
+#mask .dpHeader label{width:100%;max-width:100%;margin:0}
+#mask .dpScroll{overflow-y:auto;overflow-x:hidden;min-width:0;min-height:0;-webkit-overflow-scrolling:touch}
+#mask .dpRowHead{display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:8px;align-items:end}
+#mask .dpRowHead:has(.dpRemove){grid-template-columns:minmax(0,104px) minmax(0,1fr) 44px}
+#mask .dpType{grid-column:1/-1;white-space:normal}
+#mask .dpKind,#mask .dpTitle{min-width:0;width:100%;max-width:100%;flex:none}
+#mask .dpFields{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+#mask .dpFields>label{min-width:0;max-width:100%;width:100%}
+#mask .dp label input,#mask .dp label select,#mask .dp label textarea{width:100%;inline-size:100%;min-width:0;max-width:100%;margin:4px 0 0}
+#mask .dpStats>div,#mask .dpLocked>div{min-width:0;overflow-wrap:anywhere}
+#mask .dpLocked>span{flex-shrink:0}
+#mask .dpFoot{flex:none;gap:8px;padding:12px 20px}
+#mask .dpFoot .btn{min-width:0}
+#mask .dpActions{align-items:stretch}
+#mask .dpActions .btn{flex:0 1 auto}
+#journal #jldate,#recap #recapDate{width:184px;max-width:100%;min-width:0;min-height:44px;padding:8px 10px}
+@media(max-width:980px){
+ #mask .dpFields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ #mask .dpHeader{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 14px}
+ #mask .dpHeader label{display:block}
+ #mask .dpHeader h3{font-size:20px}
+ #mask .dpHeader small{font-size:12px;line-height:1.4}
+ #mask .dpFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mask .dpFields>label:has(select[data-field="course"],input[data-field="subject"],input[type="date"]){grid-column:1/-1}
+ #mask .dpFoot{padding:10px 12px}
+ #mask .dpFoot small{flex-basis:100%;font-size:12px}
+ #mask .dpFoot .btn{flex:1 1 110px;min-width:0}
+ #mask .dpActions .btn{flex:1 1 100px}
+ #mask .row>*{max-width:100%;min-width:0}
+}
+@media(max-width:420px){
+ #mask .dpRowHead{grid-template-columns:minmax(0,84px) minmax(0,1fr)}
+ #mask .dpRowHead:has(.dpRemove){grid-template-columns:minmax(0,84px) minmax(0,1fr)}
+ #mask .dpRowHead:has(.dpRemove) .dpType{grid-column:1}
+ #mask .dpRemove{grid-column:2;grid-row:1;justify-self:end;min-width:44px}
+ #mask .dpFields{gap:8px}
+ #mask .dpStats{gap:6px}
+ #mask .dpStats>div{padding:8px;font-size:11px}
+ #mask .dpStats b{font-size:17px}
+}
+@media(max-width:340px){
+ #mask .dpFields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:540px){
+ #mask .dpHeader{padding:7px 12px;gap:6px}
+ #mask .dpHeader small{display:none}
+ #mask .dpFoot{padding:7px 12px}
+ #mask .dpFoot small{font-size:11px}
+ #mask .dpScroll{padding:8px 12px}
+}
+
+/* Closed overlays cannot receive touch events. */
+#mask[hidden],#mask:not(.show),#focusDock[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#mask.show:not([hidden]){display:flex;visibility:visible;pointer-events:auto}
+#bootRecovery39[hidden]{display:none!important}
+#bootRecovery39{position:fixed;z-index:190;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));max-width:580px;margin:auto;padding:12px;background:#fff6e9;color:#713e16;border:1px solid #deb986;border-radius:12px;box-shadow:0 3px 18px #0002;font-size:14px;line-height:1.5}
+#bootRecovery39 p{margin:0 0 8px;overflow-wrap:anywhere}
+#bootRecovery39 .bootActions39{display:flex;gap:8px;flex-wrap:wrap}
+#bootRecovery39 button{min-height:44px;padding:6px 12px;border:1px solid #c9b9a2;background:white;border-radius:8px;color:#593719;cursor:pointer}
+@media(hover:none),(pointer:coarse){
+ header{-webkit-backdrop-filter:none;backdrop-filter:none;background:#f4f6f9}
+}
+
 </style>
 </head>
 <body data-page-node-id="huLgyij2mVhgaEdjAEAEYg">
@@ -915,7 +1036,7 @@ body:has(.ftMini:not([hidden])) main{padding-bottom:200px}
 
 
   </nav>
-  <div class="side-foot" data-page-node-id="xRmdd93rwQXNgG4hi8rtn9">v3.4 · 自适应日历</div>
+  <div class="side-foot" data-page-node-id="xRmdd93rwQXNgG4hi8rtn9">v3.9 · 启动兼容</div>
 </aside>
 
 <div class="main-wrap" data-page-node-id="D9ztm7wYUTy8ixLFFA6yvS">
@@ -973,7 +1094,7 @@ body:has(.ftMini:not([hidden])) main{padding-bottom:200px}
     </div>
   </section>
 
-<section class="panel" id="review"><div id="planner"></div><details id="resources"><summary>复习科目、原题与导入记录</summary>
+<section class="panel" id="review"><div id="planner"></div><details id="resources"><summary>复习资料与进度</summary>
 
 
 
@@ -1011,8 +1132,8 @@ body:has(.ftMini:not([hidden])) main{padding-bottom:200px}
 
 
     <div class="card todo-theme" id="rvWrap" data-page-node-id="rvWrap01">
-      <h2 data-page-node-id="rvHd01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="rvIc01"><path d="M4 5h16v16H4z" data-page-node-id="rvIc02"/><path d="M4 9h16M9 3v4M15 3v4" data-page-node-id="rvIc03"/><path d="M8 13h3M8 17h6" data-page-node-id="rvIc04"/></svg><span data-page-node-id="rvTit01">科目资料与阶段进度</span></h2>
-      <p class="rv-guide">在这里管理各科复习资料、导入计划和查看阶段进度。选中日期可回到学习日志处理任务。</p><div class="hint" id="rvSub" data-page-node-id="rvSub01"></div>
+      <h2 data-page-node-id="rvHd01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="rvIc01"><path d="M4 5h16v16H4z" data-page-node-id="rvIc02"/><path d="M4 9h16M9 3v4M15 3v4" data-page-node-id="rvIc03"/><path d="M8 13h3M8 17h6" data-page-node-id="rvIc04"/></svg><span data-page-node-id="rvTit01">复习科目</span></h2>
+      <p class="rv-guide">导入的任务会加入上方计划清单。</p><div class="hint" id="rvSub" data-page-node-id="rvSub01"></div>
       <div class="rv-subjbar" id="rvSubjBar" data-page-node-id="rvSubjBar01"></div>
       <div class="rv-tabbar" data-page-node-id="rvBar01">
         <div class="seg" id="rvTabSeg" data-page-node-id="rvTabSeg01"></div>
@@ -1036,14 +1157,14 @@ body:has(.ftMini:not([hidden])) main{padding-bottom:200px}
               <div class="rv-stat" data-page-node-id="rvSt101"><b id="rvSDone" data-page-node-id="rvSDone01">0 / 0</b><span data-page-node-id="rvSt1Lb01">完成任务</span></div>
               <div class="rv-stat delay" data-page-node-id="rvSt201"><b id="rvSDelay" data-page-node-id="rvSDelay01">0</b><span data-page-node-id="rvSt2Lb01">已延期</span></div>
               <div class="rv-stat rv-today" data-page-node-id="rvSt301"><b id="rvSToday" data-page-node-id="rvSToday01">—</b><span data-page-node-id="rvSt3Lb01">今日任务</span></div>
-              <div class="rv-stat" data-page-node-id="rvSt401"><b id="rvSLeft" data-page-node-id="rvSLeft01">0</b><span data-page-node-id="rvSt4Lb01">剩余天数</span></div>
+              <div class="rv-stat" data-page-node-id="rvSt401"><b id="rvSLeft" data-page-node-id="rvSLeft01">0</b><span data-page-node-id="rvSt4Lb01">剩余任务</span></div>
             </div>
             <div class="rv-strip" id="rvStrip" data-page-node-id="rvStrip01"></div>
             <div id="rvStripLb" style="font-size:11px;color:var(--sub);margin-top:7px" data-page-node-id="rvStripLb01"></div>
           </div>
         </div>
         <div class="rv-filters" id="rvFilters" data-page-node-id="rvFilters01"></div>
-        <div class="rv-tl" id="rvTimeline" data-page-node-id="rvTl01"></div>
+        <div class="rvStages36" id="rvTimeline" data-page-node-id="rvTl01"></div>
       </div>
       <div id="rvMethodView" style="display:none" data-page-node-id="rvMthView01">
         <div class="rv-method" data-page-node-id="rvMth01">
@@ -1273,8 +1394,45 @@ body:has(.ftMini:not([hidden])) main{padding-bottom:200px}
 
 </nav>
 
-<aside id="focusDock" hidden aria-label="学习计时器"></aside><div class="mask" id="mask" data-page-node-id="pk6559ITyaGVb71MKUyBA2"><div class="modal" id="modal" data-page-node-id="lYJduTvgX4mmkzcYLKTEAe"></div></div>
+<aside id="focusDock" hidden aria-label="学习计时器"></aside><div class="mask" id="mask" hidden data-page-node-id="pk6559ITyaGVb71MKUyBA2"><div class="modal" id="modal" data-page-node-id="lYJduTvgX4mmkzcYLKTEAe"></div></div>
 <div class="toast" id="toast" data-page-node-id="9dF10s1K7o7uqiVq9L2DuT"></div>
+
+<aside id="bootRecovery39" hidden role="status" aria-live="polite">
+ <p id="bootMessage39">页面正在初始化。</p>
+ <div class="bootActions39"><button type="button" id="bootRetry39">重新载入</button><button type="button" id="bootBackup39">备份本地数据</button><button type="button" id="bootHide39">收起提示</button></div>
+</aside>
+<noscript><aside style="padding:12px;background:#fff5e6;color:#7b461b;position:fixed;top:12px;left:12px;right:12px;z-index:200">当前浏览器未运行 JavaScript。请在 Safari 设置中确认已启用 JavaScript，再重新加载工作台。不要清除网站数据。</aside></noscript>
+<script>
+(function(){
+ 'use strict';
+ var box=document.getElementById('bootRecovery39'),msg=document.getElementById('bootMessage39');
+ var stage='加载脚本',ready=false,timedOut=false;
+ function show(message){msg.textContent=message;box.hidden=false}
+ function report(kind,line){
+  var detail=(typeof line==='number'&&line>0)?'（第 '+line+' 行）':'';
+  show((ready?'页面运行异常':'工作台启动异常')+' · '+stage+detail+'。可重新载入或备份本地数据。')
+ }
+ document.getElementById('bootRetry39').onclick=function(){location.reload()};
+ document.getElementById('bootHide39').onclick=function(){box.hidden=true};
+ document.getElementById('bootBackup39').onclick=function(){
+  try{
+   var raw=localStorage.getItem('wb_hanghai_study_state');
+   if(!raw){show('当前浏览器没有已保存的本地记录。请保留其他设备和原有的云端数据。');return}
+   var stamp=new Date().toISOString().slice(0,10),name='我的航海台-本地恢复备份-'+stamp+'.json';
+   var blob=new Blob([raw],{type:'application/json'});
+   if(typeof File==='function'&&typeof navigator.canShare==='function'&&typeof navigator.share==='function'){
+    var file=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'我的航海台本地恢复备份'}).catch(function(){});return}
+   }
+   var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();
+   setTimeout(function(){URL.revokeObjectURL(url);a.remove()},2000);
+  }catch(e){show('本地备份暂不可用。请不要清除网站数据，保留其他设备的记录。')}
+ };
+ window.__hanghaiBoot39={stage:function(s){stage=s},done:function(){ready=true;stage='操作';if(timedOut){box.hidden=true;timedOut=false}},report:report};
+ window.addEventListener('error',function(e){if(e&&typeof e.message==='string')report('script',e.lineno)});
+ setTimeout(function(){if(!ready&&box.hidden){timedOut=true;show('启动时间较长。可以稍等，或重新载入。原有记录不会因重新载入而清除。')}},6000);
+})();
+</script>
 
 <script>
 "use strict";
@@ -2311,7 +2469,9 @@ function renderNationLine(){
   if(note)note.textContent=cat+' 近五年'+region+'区总分：'+vals.join(' → ')+'（分）';
 }
 /* 初始化：搜索框 / 筛选 / 国家线门类 */
+let ysReady39=false;
 function ysInit(){
+  if(ysReady39)return;ysReady39=true;
   const inp=document.getElementById("ysSearch");
   if(inp){inp.oninput=()=>{ysKw=inp.value.trim();renderSchoolCards();};
     inp.onblur=()=>setTimeout(()=>{const d=document.getElementById("ysDrop");if(d)d.classList.remove("show");},150);
@@ -2321,7 +2481,7 @@ function ysInit(){
   const rst=document.getElementById("ysReset");if(rst)rst.onclick=()=>{ysLv="all";ysReg="all";ysKw="";if(inp)inp.value="";document.querySelectorAll("#ysLvSeg .chip").forEach((x,i)=>x.classList.toggle("active",i===0));document.querySelectorAll("#ysRegSeg .chip").forEach((x,i)=>x.classList.toggle("active",i===0));renderSchoolCards();};
   document.querySelectorAll("#nlSeg .chip").forEach(c=>c.onclick=()=>{document.querySelectorAll("#nlSeg .chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");renderNationLine();});
   const nr=document.getElementById("nlRegion");if(nr)nr.onchange=renderNationLine;
-  renderSchoolCards();renderNationLine();
+
 }
 
 /* ===== 关键日期日历（月视图 · 缩放 · 日明细 · 待办/日程双向同步 · 节假日） ===== */
@@ -2901,10 +3061,10 @@ function toast(m){const t=document.getElementById("toast");t.textContent=m;t.cla
 function openModal(html,full=false){
   document.getElementById("modal").innerHTML=html;
   const m=document.getElementById("mask");
-  m.classList.add("show");
+  m.hidden=false;m.classList.add("show");
   if(full)m.classList.add("fullscreen"); else m.classList.remove("fullscreen");
 }
-function closeModal(){const m=document.getElementById("mask");m.classList.remove("show");m.classList.remove("fullscreen");}
+function closeModal(){const m=document.getElementById("mask");m.classList.remove("show");m.classList.remove("fullscreen");m.hidden=true;}
 
 /* ===== 课程下拉 ===== */
 
@@ -2920,8 +3080,8 @@ const spaces=[
  {title:'升学',pages:{p7:'目标院校',p10:'导师库'}}
 ];
 function switchTab(id){
- const group=spaces.find(g=>Object.hasOwn(g.pages,id));if(!group)return;
- document.querySelectorAll('.tab').forEach(tab=>{const yes=Object.hasOwn(group.pages,tab.dataset.p);tab.classList.toggle('active',yes);tab.setAttribute('aria-current',yes?'page':'false')});
+ const group=spaces.find(g=>Object.prototype.hasOwnProperty.call(g.pages,id));if(!group)return;
+ document.querySelectorAll('.tab').forEach(tab=>{const yes=Object.prototype.hasOwnProperty.call(group.pages,tab.dataset.p);tab.classList.toggle('active',yes);tab.setAttribute('aria-current',yes?'page':'false')});
  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  document.getElementById('pageTitle').textContent=group.title;
@@ -2930,7 +3090,7 @@ function switchTab(id){
  const sub=document.getElementById('subnav');
  sub.hidden=Object.keys(group.pages).length<2;
  sub.innerHTML=Object.entries(group.pages).map(([k,label])=>'<button data-page="'+k+'" aria-pressed="'+(id===k)+'">'+label+'</button>').join('');
- sub.onclick=e=>{const k=e.target.dataset.page;if(k==='journal'){Journal.resetDay();switchTab(k)}else if(k&&k!==id)switchTab(k)};
+ sub.onclick=e=>{const k=e.target.dataset.page;if(k==='journal'){Journal.resetDay();switchTab(k)}else if(k==='recap'&&id==='journal'){Journal.recapFromDay()}else if(k&&k!==id)switchTab(k)};
  if(id==='journal')Journal.render();else if(PANEL_RENDER[id])renderPanel(id);
  window.scrollTo({top:0,behavior:'instant'})
 }
@@ -2993,7 +3153,7 @@ function rvEff(i){const d=rvDays()[i];return d?rvAddDays(d.d,d.delay||0):"";}
 function rvColor(name){const st=rvStages().filter(x=>x.k===name)[0];return st&&st.c?st.c:"#64748b";}
 function rvEl(id){return document.getElementById(id);}
 function rvSetTab(t){rvTab=t;renderReview();}
-function rvSetFilter(f){rvFilter=f;renderReview();}
+function rvSetFilter(f){rvFilter=f;Journal.filterStage(rvCur().id,f)}
 function rvResetProgress(){
   if(!rvDays().length)return;
   if(!confirm("重置该科目完成与延期状态？已写入的学习日志会保留，此操作不可撤销。"))return;
@@ -3045,7 +3205,7 @@ function renderReview(){
     const addBtn=rvEl("rvSubjAdd");if(addBtn)addBtn.onclick=rvAddSubject;
   }
   if(seg){
-    seg.innerHTML=[["plan","每日计划"],["method","原题与方法"]].map(kv=>'<div class="chip'+(rvTab===kv[0]?" active":"")+'" data-k="'+kv[0]+'">'+kv[1]+'</div>').join("");
+    seg.innerHTML=[["plan","阶段进度"],["method","原题与方法"]].map(kv=>'<div class="chip'+(rvTab===kv[0]?" active":"")+'" data-k="'+kv[0]+'">'+kv[1]+'</div>').join("");
     Array.prototype.forEach.call(seg.querySelectorAll(".chip"),ch=>{ch.onclick=()=>rvSetTab(ch.dataset.k);});
   }
   const emptyPlan=!p||!p.days||!p.days.length;
@@ -3064,9 +3224,11 @@ function renderReview(){
     rvEl("rvSDelay").textContent="0";
     rvEl("rvSToday").textContent="—";
     rvEl("rvSLeft").textContent="0";
-    box.innerHTML='<div class="empty">暂无计划</div>';
+    box.innerHTML='';
+    rvEl('rvTabSeg').hidden=true;
     return;
   }
+  if(seg)seg.hidden=false;
   if(subEl)subEl.textContent=p.sub||"";
   rvEl("rvPlanView").style.display=(rvTab==="plan")?"":"none";
   rvEl("rvMethodView").style.display=(rvTab==="method")?"":"none";
@@ -3085,49 +3247,25 @@ function renderReview(){
     const cls=[d.done?"done":"",(d.delay||0)>0?"delay":"",rvEff(i)===today?"rv-today":""].filter(Boolean).join(" ");
     return '<i class="'+cls+'" title="'+esc(d.d)+(d.delay?(" → 延期"+d.delay+"天"):"")+' · '+esc(d.s)+'"></i>';
   }).join("");
-  const first=days[0]?days[0].d.slice(5).replace("-","/"):"",last=days[n-1]?rvAddDays(days[n-1].d,days[n-1].delay||0).slice(5).replace("-","/"):"";
-  rvEl("rvStripLb").textContent=first+" → "+last+" · 绿=完成　红点=延期　橙框=今天";
+  const dates=days.map((d,i)=>rvEff(i)).sort();
+  rvEl("rvStripLb").textContent=dates[0]+" 至 "+dates[n-1]+" · 绿为完成，红点为延期，橙框为今天";
   const fb=rvEl("rvFilters");
-  const chips=[{k:"全部",c:""}].concat(rvStages().map(x=>({k:x.k,c:x.c})));
-  fb.innerHTML='<span class="rv-lb">按阶段筛选</span>'+chips.map(c=>{
-    const cnt=c.k==="全部"?n:days.filter(d=>d.s===c.k).length;
-    return '<div class="rv-chip'+(rvFilter===c.k?" on":"")+'" data-f="'+esc(c.k)+'">'+(c.c?'<i style="background:'+c.c+'"></i>':"")+esc(c.k)+'<em>'+cnt+'</em></div>';
-  }).join("");
-  Array.prototype.forEach.call(fb.querySelectorAll(".rv-chip"),ch=>{ch.onclick=()=>rvSetFilter(ch.dataset.f);});
-  let html="",shown=0;
-  days.forEach((d,i)=>{
-    if(rvFilter!=="全部"&&d.s!==rvFilter)return;
-    shown++;
-    const eff=rvEff(i),isToday=(eff===today),dl=d.delay||0,col=rvColor(d.s);
-    let wd="";
-    const pd=eff.split("-");
-    if(pd.length===3){const dt=new Date(+pd[0],+pd[1]-1,+pd[2]);if(!isNaN(dt))wd=RV_WD[dt.getDay()];}
-    html+='<div class="rv-day'+(isToday?" is-today":"")+(d.done?" is-done":"")+'">'+
-      '<div class="rv-card'+(d.done?" is-done":"")+((isToday&&!d.done)?" is-today":"")+'">'+
-        '<div class="rv-top">'+
-          '<span class="rv-ck">'+(d.done?'✓':'')+'</span>'+
-          '<span class="rv-date">'+eff.slice(5).replace("-","/")+'</span>'+
-          '<span class="rv-wd">'+wd+'</span>'+
-          '<span class="rv-badge" style="background:'+col+'">'+esc(d.s)+'</span>'+
-          ((isToday&&!d.done)?'<span class="rv-today-tag">今天</span>':"")+
-          (dl>0?'<span class="rv-delay-tag">已延期 '+dl+' 天</span>':"")+
-          '<span class="rv-acts"><button class="rv-act" onclick="Journal.visit(rvDays()['+i+'].done?Journal.doneDate('+i+'):rvEff('+i+'))">查看当日日志</button></span>'+
-
-
-        '</div>'+
-        '<div class="rv-body">'+
-          '<div class="rv-chapter">'+esc(d.c)+'</div>'+
-          '<div class="rv-field"><span class="k">当天任务</span><span class="v">'+esc(d.t)+'</span></div>'+
-          '<div class="rv-field"><span class="k">原题安排</span><span class="v">'+esc(d.o)+'</span></div>'+
-          '<div class="rv-field"><span class="k">完成标准</span><span class="v">'+esc(d.z)+'</span></div>'+
-        '</div>'+
-      '</div></div>';
-  });
-  box.innerHTML=shown?html:'<div class="empty">该阶段暂无任务</div>';
+  const phases=[...new Set([...rvStages().map(st=>st.k),...days.map(d=>d.s||'未分阶段')].filter(Boolean))];
+  fb.innerHTML='<button class="jlbtn" type="button">查看本科目计划</button>';
+  fb.onclick=()=>rvSetFilter(null);
+  box.innerHTML=phases.map((phase,i)=>{
+    const items=days.filter(d=>(d.s||'未分阶段')===phase);
+    if(!items.length)return '';
+    const completed=items.filter(d=>d.done).length;
+    const late=items.filter(d=>!d.done&&rvAddDays(d.d,+d.delay||0)<today).length;
+    return '<button class="rvStage36" type="button" data-stage="'+i+'"><span>'+esc(phase)+'</span><span>'+completed+' / '+items.length+(late?' · <b>'+late+' 项逾期</b>':'')+' ›</span><progress value="'+completed+'" max="'+items.length+'"></progress></button>'
+  }).join('');
+  box.onclick=e=>{const el=e.target.closest('[data-stage]');if(el)rvSetFilter(phases[+el.dataset.stage])};
   const m=p.method||{};
   rvEl("rvMthTitle").textContent=m.title||"原题与方法";
   rvEl("rvMthNote").textContent=m.note||"";
   const rows=m.rows||[];
+  if(!rows.length&&!m.note)rvEl('rvMthNote').textContent='暂无独立原题表。每项复习的原题和完成标准可在计划清单中展开查看。';
   const heads=(m.headers&&m.headers.length)?m.headers:RV_MTH_HEAD;
   let cols=heads.length;
   rows.forEach(r=>{if(r.length>cols)cols=r.length;});
@@ -3406,10 +3544,11 @@ function tuSaveTutor(){
 /* ===== 渲染全部 ===== */
 /* 面板按需渲染：启动时只构建当前面板，减少首屏 DOM；数据变更走 renderAll 全量刷新 */
 const PANEL_RENDER={
-  p1:()=>{renderCourses();renderSemCourses();},
+  p1:()=>{renderHero();renderStats();renderExamAgenda();renderCourses();renderSemCourses();},
   review:()=>{Journal.planning();renderReview()},recap:()=>Journal.recap(),
   p5:()=>{renderMathStats();renderMathCourses();renderMathCheckins();renderMathGoals();},
-  p6:()=>{renderWeak();},
+  p6:()=>{if(!renderedPanels.has("p6")){fillExamCourse();renderExamList()}renderWeak();},
+  p7:()=>{ysInit();renderSchoolCards();renderNationLine();},
   p9:()=>{renderCalendar();},
   p10:()=>{renderTutors();}
 };
@@ -3419,11 +3558,9 @@ function renderPanel(id){
   fn();renderedPanels.add(id);
 }
 function renderAll(){Journal.render();Journal.showTimer();
-  renderHero();renderStats();renderExamAgenda();
   const active=document.querySelector(".panel.active");
   const activeId=active&&active.id;
   if(activeId&&PANEL_RENDER[activeId])renderPanel(activeId);
-  renderedPanels.forEach(id=>{if(id===activeId||id==='recap'||id==='review')return;const fn=PANEL_RENDER[id];if(fn)fn();});
   const total=S.todos.length+(S.math?S.math.checkins.length+S.math.goals.length:0)+S.weak.length+(S.targetSchool?1:0);
   const tip=document.querySelector(".tip");
   if(total>=30&&!tip){const d=document.createElement("div");d.className="tip";d.textContent="数据已积累 "+total+" 条，建议点右上角「导出」做一份备份，防止丢失。";document.querySelector("main").parentNode.insertBefore(d,document.querySelector("main"));}
@@ -3794,11 +3931,14 @@ const Journal=(()=>{
    e.weakId=w.id;e.updated=Date.now();toast('已关联至学业 · 成绩与薄弱')
   })
  }
+ function fold(title,body,label=''){
+  return '<details class="logFold"><summary aria-label="'+esc(label?title+' · '+label:title)+'">'+esc(title)+'</summary><div class="logTools">'+body+'</div></details>'
+ }
  function timeline(f){
   const detailRow=e=>{
    const secs=e.blocks?.length?clock(total(e.blocks)):'',amount=secs|| (e.min?e.min+' 分钟':'时长未填');
    const meta=[e.kind,e.course,amount,e.plan?'计划 '+e.plan:'',e.budget?'任务累计 '+sumFor(e.key)+' / 预计 '+e.budget+' 分钟':''].filter(Boolean).join(' · ');
-   return '<section class="trace" style="--track:'+colors[classify(e)]+'"><time>'+labelTime(e)+'</time>'+row(e.label,meta,btn('编辑',()=>detail(e))+follow(e)+btn(S.weak.some(w=>w.id===e.weakId)?'查看薄弱点':'关联薄弱点',()=>weakFromLog(e))+btn('再学一次',()=>startFocus(null,e))+undoRecord(e)+(['专注','补记'].includes(e.op)?btn('删除',()=>{if(confirm('删除这次学习记录？任务状态不变。')){const x=rows().find(x=>x.ref.jDone===e.id);if(x){const fallback={id:uid(),at:Date.now(),date:e.date,key:x.key,op:'完成',label:x.label,kind:x.kind,course:x.course,plan:x.plan};S.journal.push(fallback);x.ref.jDone=fallback.id}e.cancelled=true;e.updated=Date.now();apply()}}):''),e.note)+'</section>'
+   return '<section class="trace" style="--track:'+colors[classify(e)]+'"><time>'+labelTime(e)+'</time>'+row(e.label,meta,fold('操作',btn('编辑',()=>detail(e))+follow(e)+btn(S.weak.some(w=>w.id===e.weakId)?'查看薄弱点':'关联薄弱点',()=>weakFromLog(e))+btn('再学一次',()=>startFocus(null,e))+undoRecord(e)+(['专注','补记'].includes(e.op)?btn('删除',()=>{if(confirm('删除这次学习记录？任务状态不变。')){const x=rows().find(x=>x.ref.jDone===e.id);if(x){const fallback={id:uid(),at:Date.now(),date:e.date,key:x.key,op:'完成',label:x.label,kind:x.kind,course:x.course,plan:x.plan};S.journal.push(fallback);x.ref.jDone=fallback.id}e.cancelled=true;e.updated=Date.now();apply()}}):''),e.label),e.note)+'</section>'
   };
   return '<div class="traceList">'+[...f.done].sort((a,b)=>(a.blocks?.[0][0]??Infinity)-(b.blocks?.[0][0]??Infinity)).map(detailRow).join('')+'</div>'+f.math.map(x=>row('数学打卡',x.problems+' 题 · 错 '+x.wrongs+' 题 · '+x.minutes+' 分钟','',x.summary)).join('')
  }
@@ -3839,21 +3979,43 @@ const Journal=(()=>{
   const button=(label,handler,yes=false)=>'<button type="button" data-fn="'+(handlers.push(handler)-1)+'" class="jlbtn '+(yes?'jlgo':'')+'">'+esc(label)+'</button>';
   return {box,button}
  }
+ let stageScope=null;
+ function filterStage(id,phase){
+  stageScope={id,phase};span='all';kind='复习';pageSize=24;planning();
+  $('planner').scrollIntoView?.({block:'start',behavior:'smooth'})
+ }
+ function lateDays(x,now=today()){
+  const date=x.due||x.plan;
+  if(x.done||!date||date>=now)return 0;
+  const difference=Date.parse(now+'T00:00:00Z')-Date.parse(date+'T00:00:00Z');
+  return Number.isFinite(difference)?Math.max(0,Math.round(difference/86400000)):0
+ }
+ function lateTag(x){
+  const n=lateDays(x);
+  return n?'<span class="late36">逾期 '+n+' 天</span>':''
+ }
  function planning(){
-  const {box:panel,button:b}=bindView('planner'),t=today(),all=rows();
-  const matches=all.filter(x=>kind==='全部'||kind===x.kind).filter(x=>span==='all'||!x.done&&(span==='open'||span==='late'&&x.plan<t||span==='upcoming'&&x.plan>=t||span==='seven'&&x.plan>=t&&x.plan<addDays(t,7))).sort((a,b)=>a.plan.localeCompare(b.plan)||a.label.localeCompare(b.label,'zh-CN'));
-  const num=all.filter(x=>!x.done&&x.plan<t).length;
-  const tabs=[['upcoming','今天起'],['seven','未来 7 天'],['late','积压 '+num],['open','全部未完成'],['all','全部计划']];
+  const {box:panel,button:b}=bindView('planner'),t=today();
+  const subject=stageScope&&rvSubjList().find(sub=>sub.id===stageScope.id);
+  if(!subject)stageScope=null;
+  const all=rows().filter(x=>!stageScope||x.subjectId===stageScope.id&&(!stageScope.phase||(x.ref.s||'未分阶段')===stageScope.phase));
+  const scope=stageScope?'<div class="scope36">'+esc([subject.name,stageScope.phase].filter(Boolean).join(' · '))+b('清除筛选',()=>{stageScope=null;kind='全部';pageSize=24;planning()})+'</div>':'';
+  const stale=x=>x.plan<t||lateDays(x,t)>0;
+  const matches=all.filter(x=>kind==='全部'||kind===x.kind).filter(x=>span==='all'||!x.done&&(span==='open'||span==='late'&&stale(x)||span==='upcoming'&&x.plan>=t&&x.plan<addDays(t,3)||span==='seven'&&x.plan>=t&&x.plan<addDays(t,7))).sort((a,b)=>a.plan.localeCompare(b.plan)||a.label.localeCompare(b.label,'zh-CN'));
+  const num=all.filter(x=>!x.done&&stale(x)).length;
+  const tabs=[['upcoming','未来 3 天'],['seven','未来 7 天'],['late','积压 '+num],['open','全部未完成'],['all','全部计划']];
   const addDate=day<t?t:day;
   let content='',prev='';
   for(const x of matches.slice(0,pageSize)){
    if(prev!==x.plan){prev=x.plan;content+='<h4>'+esc(x.plan)+'　周'+'日一二三四五六'[parseD(x.plan).getDay()]+'</h4>'}
    const k=x.done&&x.ref.jDone?S.journal.find(e=>e.id===x.ref.jDone)?.date||x.plan:x.plan;
    const controls=b(x.done?'查看记录':'打开当天',()=>visit(k))+(!x.done?b('调整',()=>adjust(x))+(x.kind==='学习'||x.ref.jid?b('删除',()=>remove(x)):''):'');
-   content+=row(x.label,[x.kind,x.course,x.ref.s,x.done?'已完成':x.due?'截止 '+x.due:'',x.ref.dur?'预计 '+x.ref.dur+' 分钟':''].filter(Boolean).join(' · '),controls)
+   const materials=x.kind==='复习'?[['复习要点',x.ref.t],['原题安排',x.ref.o],['完成标准',x.ref.z],['已延期',+x.ref.delay>0?x.ref.delay+' 天':'']].filter(([k,v])=>v):[];
+   const extra=materials.length?'<details class="ref36"><summary>复习详情</summary>'+materials.map(([k,v])=>'<p><b>'+k+'</b>　'+esc(v)+'</p>').join('')+'</details>':'';
+   content+=row(x.label,[x.kind,x.course,x.ref.s,x.done?'已完成':x.due?'截止 '+x.due:'',x.ref.dur?'预计 '+x.ref.dur+' 分钟':''].filter(Boolean).join(' · '),controls,'',lateTag(x),extra)
   }
-  panel.innerHTML='<div class="vintro"><div><h2>计划管理</h2><small>按计划日安排任务，完成情况自动写回日志。</small></div><div class="jltop">'+b('制定日计划',()=>daily(addDate),true)+b('＋ 学习计划',()=>task(null,addDate))+b('＋ 复习计划',()=>plan(true,null,addDate))+b('导入计划 HTML',()=>{openLibrary();rvImportClick()})+b('科目与原题',openLibrary)+'</div></div>'+
-   '<article><div class="jltop">'+tabs.map(([v,l])=>b(l,()=>{span=v;pageSize=24;planning()},span===v)).join('')+'</div><div class="jltop">'+['全部','学习','复习'].map(v=>b(v,()=>{kind=v;pageSize=24;planning()},kind===v)).join('')+'<small>共 '+matches.length+' 项</small></div>'+
+  panel.innerHTML='<div class="vintro"><div><h2>计划管理</h2><small>按日期安排学习与复习。</small></div><div class="jltop">'+b('制定日计划',()=>daily(addDate),true)+fold('单项新增',b('＋ 学习计划',()=>task(null,addDate))+b('＋ 复习计划',()=>plan(true,null,addDate)))+'</div></div>'+
+   '<article>'+scope+'<div class="jltop">'+tabs.map(([v,l])=>b(l,()=>{span=v;pageSize=24;planning()},span===v)).join('')+'</div><div class="jltop">'+(stageScope?[]:['全部','学习','复习']).map(v=>b(v,()=>{kind=v;pageSize=24;planning()},kind===v)).join('')+'<small>共 '+matches.length+' 项</small></div>'+
    (content||'<p>当前范围没有计划。可添加任务或切换日期范围。</p>')+(matches.length>pageSize?b('再显示 24 项',()=>{pageSize+=24;planning()}):'')+'</article>';
  }
  function openLibrary(){
@@ -3869,6 +4031,7 @@ const Journal=(()=>{
   const groups=period.map(k=>({...facts(k,all),date:k})),planned=groups.flatMap(f=>f.planned),done=groups.flatMap(f=>f.done),math=groups.flatMap(f=>f.math);
   const minutes=minute(groups.reduce((n,f)=>n+f.mins,0)),mathTime=math.reduce((n,x)=>n+(+x.minutes||0),0);
   const active=groups.filter(f=>f.done.length||f.math.length).length,complete=planned.filter(x=>x.done).length;
+  const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report(period,all)],{type:'text/markdown;charset=utf-8'}));a.download='学习日志-'+period[0]+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
   const title=mode==='周'?'一周回顾':mode==='月'?'月度回顾':'当日回顾';
   const summary=['有学习记录 '+active+' 天','已完成计划 '+complete+' / '+planned.length,'实际记录 '+done.length+' 条','其中复习 '+done.filter(x=>x.kind==='复习').length+' 条','已填实际时长 '+minutes+' 分钟','数学打卡单列 '+mathTime+' 分钟'];
   const download=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['# '+title+'　'+first+' — '+end+'\n\n'+summary.join(' · ')+'\n\n'+report(period,all)],{type:'text/markdown;charset=utf-8'}));a.download='学习'+mode+'报-'+first+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
@@ -3880,7 +4043,7 @@ const Journal=(()=>{
    const notes=[...f.done.map(e=>[e.label,e.min?e.min+' 分钟':'',e.note].filter(Boolean).join(' · ')),...f.math.map(x=>'数学打卡 · '+x.problems+' 题，'+x.minutes+' 分钟 '+(x.summary||'')),...f.planned.filter(x=>!x.done).map(x=>'未完成 · '+x.label),f.text?'小结 · '+f.text:''].filter(Boolean);
    return row(f.date+'　周'+'日一二三四五六'[parseD(f.date).getDay()],'计划 '+f.planned.length+' 项 · 实际记录 '+f.done.length+' 条',b('查看当天',()=>visit(f.date)),notes.join('\n'))
   }).join('');
-  panel.innerHTML='<div class="vintro"><h2>'+title+'</h2><div class="jltop">'+['日','周','月'].map(u=>b('按'+u+'看',()=>{mode=u;recap()},u===mode)).join('')+b('导出'+mode+'报',download)+'</div></div>'+
+  panel.innerHTML='<div class="vintro"><h2>'+title+'</h2><div class="jltop">'+['日','周','月'].map(u=>b('按'+u+'看',()=>{mode=u;recap()},u===mode)).join('')+fold('导出',b('导出'+mode+'报',download)+(mode==='日'?b('导出日志',dl):''))+'</div></div>'+
    '<div class="jltop">'+b('上一'+mode,()=>{anchor=addDays(first,-1);recap()})+'<input type="date" aria-label="复盘日期" id="recapDate" value="'+esc(anchor)+'">'+b('下一'+mode,()=>{anchor=addDays(end,1);recap()})+b('今天',()=>{anchor=today();recap()})+'</div>'+
    '<div class="jlhero"><small>'+first+(first===end?'':' 至 '+end)+'</small><div>'+meter(active,'学习天数')+meter(complete+' / '+planned.length,'计划已完成')+meter(done.length,'实际学习记录')+meter(minutes,'已填实际分钟')+'</div></div>'+
    heat(period,all)+'<div class="jlgrid"><div>'+box('学习足迹',list||'<small>这个时段暂无历史记录。</small>')+'</div><div>'+box('科目分布',stats||'<small>尚无按科目记录的学习。</small>')+box('复习与打卡',row('复习记录',done.filter(e=>e.kind==='复习').length+' 条')+row('数学打卡',math.length+' 次 · '+mathTime+' 分钟')+'<small>计划按计划日统计，学习记录按实际日期统计。数学打卡单独列出，避免重复计算时间。</small>')+'</div></div>';
@@ -4064,7 +4227,7 @@ const Journal=(()=>{
    const seen={};
    for(const d of sub.days||[]){
     const n=d.jid?0:(seen[d.d]=(seen[d.d]||0)+1);
-    list.push({ref:d,key:'r:'+sub.id+':'+(d.jid||d.d+'#'+n),label:d.c||d.t||'复习',kind:'复习',course:sub.name,plan:rvAddDays(d.d,+d.delay||0),done:!!d.done});
+    list.push({ref:d,key:'r:'+sub.id+':'+(d.jid||d.d+'#'+n),label:d.c||d.t||'复习',kind:'复习',subjectId:sub.id,course:sub.name,plan:rvAddDays(d.d,+d.delay||0),done:!!d.done});
    }
   }
   return list
@@ -4143,9 +4306,9 @@ const Journal=(()=>{
 
  function logs(k){return S.journal.filter(e=>e.date===k&&!e.cancelled&&['完成','补记','专注'].includes(e.op))}
  function btn(t,fn,cls=''){return '<button type="button" class="jlbtn '+cls+'" data-j="'+(actions.push(fn)-1)+'">'+esc(t)+'</button>'}
- const row=(title,meta,buttons='',note='')=>'<div class="jlrow"><div><strong>'+esc(title)+'</strong><small>'+esc(meta)+'</small>'+(note?'<p>'+esc(note)+'</p>':'')+'</div><div class="jlact">'+buttons+'</div></div>';
+ const row=(title,meta,buttons='',note='',tag='',extra='')=>'<div class="jlrow"><div><strong>'+esc(title)+'</strong>'+tag+'<small>'+esc(meta)+'</small>'+(note?'<p>'+esc(note)+'</p>':'')+extra+'</div><div class="jlact">'+buttons+'</div></div>';
  const box=(title,h)=>'<article><h3>'+esc(title)+'</h3>'+(h||'<small>暂无记录</small>')+'</article>';
- function apply(){save();renderAll();render()}
+ function apply(){save();renderAll()}
  function visit(k){day=k;closeModal();if(!root.classList.contains('active'))switchTab('journal');else render()}
  function shift(n){day=addDays(day,n);render()}
  function modal(title,body,fn){
@@ -4216,13 +4379,13 @@ const Journal=(()=>{
  }
  function agenda(k,all){
   const list=all.filter(x=>!x.done&&(x.plan===k||x.due===k||(k===today()&&(x.plan<k||x.due&&x.due<k))));
-  const overdue=x=>x.kind==='复习'?x.plan<today():!!x.due&&x.due<today();
+  const currentDate=today(),overdue=x=>lateDays(x,currentDate)>0;
   list.sort((a,b)=>Number(overdue(b))-Number(overdue(a))||String(a.ref.pri||'p2').localeCompare(b.ref.pri||'p2')||a.plan.localeCompare(b.plan));
   return {list,overdue}
  }
  function queue(list,wrap){
   const current=list.filter(x=>x.plan>=day||x.due===day),backlog=list.filter(x=>x.plan<day&&x.due!==day);
-  return current.map(wrap).join('')+(backlog.length?'<details class="carry" '+(backlog.length<4?'open':'')+'><summary>此前未完成 · '+backlog.length+'</summary>'+backlog.map(wrap).join('')+'</details>':'')
+  return current.map(wrap).join('')+(backlog.length?'<details class="carry" '+(backlog.length<4||backlog.some(x=>lateDays(x))?'open':'')+'><summary>此前未完成 · '+backlog.length+'</summary>'+backlog.map(wrap).join('')+'</details>':'')
  }
  function undoRecord(e){
   const x=rows().find(x=>x.ref.jDone===e.id);
@@ -4307,25 +4470,26 @@ const Journal=(()=>{
   if(!root.classList.contains('active'))return;
   if(seenDay!==today()){if(day===seenDay)day=today();seenDay=today()}
   actions=[];const all=rows(),t=today(),f=facts(day,all),period=[day],fs=period.map(k=>facts(k,all));
-  const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report(period,all)],{type:'text/markdown;charset=utf-8'}));a.download='学习日志-'+period[0]+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+
   const meter=(v,s)=>'<div><b>'+v+'</b>'+s+'</div>';
   const planned=fs.flatMap(x=>x.planned),done=fs.flatMap(x=>x.done);
-  let h='<div class="jltop">'+btn('‹',()=>shift(-1))+'<input type="date" aria-label="日志日期" id="jldate" value="'+esc(day)+'">'+btn('›',()=>shift(1))+btn('今天',()=>visit(t))+btn('按周看',()=>historyAt(day,'周'))+btn('导出日志',dl)+'</div>'+
+  let h='<div class="jltop">'+btn('‹',()=>shift(-1))+'<input type="date" aria-label="日志日期" id="jldate" value="'+esc(day)+'">'+btn('›',()=>shift(1))+btn('今天',()=>visit(t))+'</div>'+
   '<div class="jlhero"><small>'+(day+'　星期'+'日一二三四五六'[parseD(day).getDay()])+'</small><div>'+meter(planned.filter(x=>x.done).length+' / '+planned.length,'计划已完成')+meter(done.length,'实际学习记录')+meter(done.filter(e=>e.kind==='复习').length,'其中复习')+meter(fs.reduce((n,f)=>n+f.mins,0),'已填实际分钟')+'</div></div>';
 
   {
-   const wrap=x=>row(x.label,[x.kind,x.ref.slot,x.key&&sumFor(x.key)?'已学 '+sumFor(x.key)+' 分钟':'',!x.done&&overdue(x)?'逾期':'',x.ref.pri==='p0'?'P0 紧急':x.ref.pri==='p1'?'P1 重要':'',x.course,x.plan!==day?'原计划 '+x.plan:'',x.due?'截止 '+x.due:'',x.ref.dur?'预计 '+x.ref.dur+' 分钟':'',x.done?(x.ref.jDone?'完成于 '+(S.journal.find(e=>e.id===x.ref.jDone)?.date||'未知日期'):'已完成，日期未知'):''].filter(Boolean).join(' · '),(!x.done?btn(S.focus?.key===x.key?'计时中':'开始学习',()=>startFocus(x),'jlgo'):'')+btn(x.done?'撤销完成':'完成',()=>change(x,false),x.done?'':'jlgo')+(!x.done?btn('顺延',()=>change(x,true))+btn('调整',()=>adjust(x))+(x.kind==='学习'||x.ref.jid?btn('删除',()=>remove(x)):''):''),[x.ref.t||x.ref.note,x.ref.o?'原题 · '+x.ref.o:'',x.ref.z?'完成标准 · '+x.ref.z:''].filter(Boolean).join('\n'));
+   const wrap=x=>row(x.label,[x.kind,x.ref.slot,x.key&&sumFor(x.key)?'已学 '+sumFor(x.key)+' 分钟':'',x.ref.pri==='p0'?'P0 紧急':x.ref.pri==='p1'?'P1 重要':'',x.course,x.plan!==day?'原计划 '+x.plan:'',x.due?'截止 '+x.due:'',x.ref.dur?'预计 '+x.ref.dur+' 分钟':'',x.done?(x.ref.jDone?'完成于 '+(S.journal.find(e=>e.id===x.ref.jDone)?.date||'未知日期'):'已完成，日期未知'):''].filter(Boolean).join(' · '),(!x.done?btn(S.focus?.key===x.key?'计时中':'开始学习',()=>startFocus(x),'jlgo'):'')+btn(x.done?'撤销完成':'完成',()=>change(x,false),x.done?'':'jlgo')+(!x.done?btn('顺延',()=>change(x,true)):''),[x.ref.t||x.ref.note,x.ref.o?'原题 · '+x.ref.o:'',x.ref.z?'完成标准 · '+x.ref.z:''].filter(Boolean).join('\n'),lateTag(x));
    const {list:pending,overdue}=agenda(day,all),finished=f.planned.filter(x=>x.done&&!x.ref.jDone);
 
 
 
    const heading=(day===t?'今日待办':'当日待办')+' · '+pending.length+(day===t&&pending.some(overdue)?'（逾期 '+pending.filter(overdue).length+'）':'');
-   h+='<div class="jltop">'+btn('制定日计划',()=>daily(day),'jlgo')+btn('＋ 学习计划',()=>plan(false))+btn('＋ 复习计划',()=>plan(true))+(day<=t?(day===t?btn('自由专注',()=>startFocus()):'')+btn('补记学习',()=>detail())+btn('写小结',summary):'')+'</div>'+ribbon(day,f)+'<div class="jlgrid"><div>'+
-   box(heading,queue(pending,wrap)||'<small>没有待处理的学习或复习任务。</small>')+
+   const tools=(title,body,action)=>'<article><div class="logHeading"><h3>'+esc(title)+'</h3>'+action+'</div>'+body+'</article>';
+   h+=ribbon(day,f)+'<div class="jlgrid"><div>'+
+   tools(heading,queue(pending,wrap)||'<small>可在「计划管理」安排学习与复习。</small>',day===t?btn('自由专注',()=>startFocus()):'')+
    (S.exams.some(e=>e.date===day)?box('当天考试',S.exams.filter(e=>e.date===day).map(e=>row(e.name,(e.type==='mid'?'期中 ':'期末 ')+(e.time||''),btn('安排复习',()=>fromExam(S.exams.indexOf(e))))).join('')):'')+
    (finished.length?'<details><summary style="cursor:pointer;padding:12px 0">旧版已完成 · '+finished.length+'（可撤销）</summary>'+box('已完成',finished.map(wrap).join(''))+'</details>':'')+'</div><div>'+
-   box('学习时间轴',timeline(f))+
-   box('当日小结',f.text?'<p>'+esc(f.text)+'</p>':'')+'</div></div>';
+   tools('学习时间轴',timeline(f)||'<small>暂无学习记录</small>',day<=t?btn('补记学习',()=>detail()):'')+
+   (day<=t||f.text?tools('当日小结',f.text?'<p>'+esc(f.text)+'</p>':'',day<=t?btn(f.text?'编辑小结':'写小结',summary):''):'')+'</div></div>';
    const moves=S.journal.filter(e=>e.date===day&&['移动','撤销'].includes(e.op));if(moves.length)h+=box('计划变动',moves.map(e=>row(e.label,e.op==='移动'?e.from+' → '+e.plan:'已撤销完成')).join(''))
   }
   root.innerHTML=h+'<small>实际记录按学习日期统计。数学打卡单列，避免重复累计。旧版已完成事项不推算完成日期。开启云同步后，日志与小结也将同步。</small>';
@@ -4333,13 +4497,18 @@ const Journal=(()=>{
  }
  root.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)actions[b.dataset.j]?.()});
  function doneDate(i){return S.journal.find(e=>e.id===rvDays()[i]?.jDone)?.date||rvEff(i)}
- return {daily,dailyModel,blankDaily,dailyValidate,dailyCommit,dailyWarnings,control,startFocus,showTimer,tick,current,divided,planning,recap,resetDay,range,historyAt,doneDate,task,weak,fromExam,agenda,clean,reset,track,merge,render,visit,extras,calendar,rows,logs,report}
+ return {filterStage,lateDays,recapFromDay:()=>historyAt(day,mode),daily,dailyModel,blankDaily,dailyValidate,dailyCommit,dailyWarnings,control,startFocus,showTimer,tick,current,divided,planning,recap,resetDay,range,historyAt,doneDate,task,weak,fromExam,agenda,clean,reset,track,merge,render,visit,extras,calendar,rows,logs,report}
 })();
 
-load();fillExamCourse();renderExamList();renderAll();switchTab("journal");
+/* STARTUP39 */
+window.__hanghaiBoot39?.stage('读取本地记录');
+load();
+cloudLoadCfg();
+window.__hanghaiBoot39?.stage('渲染学习日志');
+switchTab("journal");Journal.showTimer();
+window.__hanghaiBoot39?.done();
 setInterval(Journal.tick,1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Journal.showTimer()});
-cloudInit();
-ysInit();
+setTimeout(()=>{try{cloudInit()}catch(e){cloudStatus('同步暂不可用','err');console.warn('云同步初始化异常',e)}},180);
 
 
 if(!document.getElementById("mcDate").value)document.getElementById("mcDate").value=fmt(TODAY);
